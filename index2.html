@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dịch vụ Kế toán & Thành lập Doanh nghiệp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Cal+Sans&family=League+Spartan:wght@100..900&family=Lexend:wght@100..900&family=Questrial&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#004B88',
+                        'brand-gold': '#C48429',
+                        'blue-50': '#F0F7FF',
+                        'blue-100': '#E0EFFF',
+                        'blue-900': '#001B3D',
+                        'gold-50': '#FDF8F0',
+                        'gold-100': '#FAF0E6',
+                        'gold-900': '#8B5A1F'
+                    },
+                    fontFamily: {
+                        alata: ["Alata", "sans-serif"],
+                        "cal-sans": ["Cal Sans", "sans-serif"],
+                        "league-spartan": ["League Spartan", "sans-serif"],
+                        lexend: ["Lexend", "sans-serif"],
+                        questrial: ["Questrial", "sans-serif"],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float-delayed 6s ease-in-out infinite 2s',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        'float-delayed': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased font-lexend">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm" id="header">
+
+        
+        <!-- Main Header -->
+        <div class="container px-6 mx-auto">
+            <div class="flex items-center justify-between py-5">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer group">
+                    <div class="relative">
+                        <div class="flex items-center justify-center transition-all duration-300 shadow-lg w-14 h-14 bg-brand-blue rounded-2xl group-hover:shadow-xl">
+                            <i class="text-xl text-white fas fa-chart-line"></i>
+                        </div>
+                        <div class="absolute flex items-center justify-center w-4 h-4 rounded-full -top-1 -right-1 bg-brand-gold">
+                            <i class="text-xs text-white fas fa-check"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-2xl font-bold leading-tight font-cal-sans text-brand-blue">AccounTech</h1>
+                        <p class="text-sm text-gray-500 font-questrial">Kế toán & Thành lập DN</p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="items-center hidden space-x-10 lg:flex">
+                    <a href="#" class="relative py-2 font-medium text-gray-700 transition-all duration-300 hover:text-brand-blue font-questrial group">
+                        Trang chủ
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold group-hover:w-full transition-all duration-500"></span>
+                    </a>
+                    <div class="relative group">
+                        <a href="#" class="flex items-center py-2 font-medium text-gray-700 transition-all duration-300 hover:text-brand-blue font-questrial">
+                            Dịch vụ 
+                            <i class="ml-2 text-xs transition-transform duration-300 fas fa-chevron-down group-hover:rotate-180"></i>
+                        </a>
+                    </div>
+                    <a href="#" class="relative py-2 font-medium text-gray-700 transition-all duration-300 hover:text-brand-blue font-questrial group">
+                        Về chúng tôi
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold group-hover:w-full transition-all duration-500"></span>
+                    </a>
+                    <a href="#" class="relative py-2 font-medium text-gray-700 transition-all duration-300 hover:text-brand-blue font-questrial group">
+                        Tin tức
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold group-hover:w-full transition-all duration-500"></span>
+                    </a>
+                    <a href="#" class="relative py-2 font-medium text-gray-700 transition-all duration-300 hover:text-brand-blue font-questrial group">
+                        Liên hệ
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-gold group-hover:w-full transition-all duration-500"></span>
+                    </a>
+                </nav>
+
+                <!-- CTA & Mobile Menu -->
+                <div class="flex items-center space-x-4">
+                    <button class="hidden px-6 py-3 text-sm font-semibold text-white transition-all duration-300 transform rounded-full shadow-lg sm:block bg-brand-gold hover:bg-yellow-500 font-questrial hover:scale-105 hover:shadow-xl">
+                        <i class="mr-2 fas fa-comments"></i>Tư vấn miễn phí
+                    </button>
+                    <button class="p-2 transition-colors rounded-lg lg:hidden text-brand-blue hover:bg-blue-50" onclick="toggleMobileMenu()">
+                        <i class="text-xl fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden mx-4 mb-4 overflow-hidden bg-white shadow-lg lg:hidden rounded-xl">
+                <div class="py-2">
+                    <a href="#" class="block px-6 py-3 font-medium text-gray-700 transition-colors hover:text-brand-blue hover:bg-blue-50 font-questrial">Trang chủ</a>
+                    <a href="#" class="block px-6 py-3 font-medium text-gray-700 transition-colors hover:text-brand-blue hover:bg-blue-50 font-questrial">Dịch vụ</a>
+                    <a href="#" class="block px-6 py-3 font-medium text-gray-700 transition-colors hover:text-brand-blue hover:bg-blue-50 font-questrial">Về chúng tôi</a>
+                    <a href="#" class="block px-6 py-3 font-medium text-gray-700 transition-colors hover:text-brand-blue hover:bg-blue-50 font-questrial">Tin tức</a>
+                    <a href="#" class="block px-6 py-3 font-medium text-gray-700 transition-colors hover:text-brand-blue hover:bg-blue-50 font-questrial">Liên hệ</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen overflow-hidden bg-blue-50">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0">
+            <!-- Subtle geometric patterns -->
+            <div class="absolute rounded-full top-20 right-20 w-72 h-72 bg-brand-blue/5 blur-3xl"></div>
+            <div class="absolute rounded-full bottom-20 left-20 w-96 h-96 bg-brand-gold/5 blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-100/30 rounded-full blur-3xl"></div>
+            
+            <!-- Floating icons -->
+            <div class="absolute text-6xl top-32 left-1/4 text-brand-blue/10 animate-float">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <div class="absolute text-5xl bottom-40 right-1/4 text-brand-gold/10 animate-float-delayed">
+                <i class="fas fa-building"></i>
+            </div>
+        </div>
+
+        <div class="container relative z-10 px-6 mx-auto">
+            <div class="grid items-start min-h-screen gap-10 pt-10 lg:grid-cols-12">
+                <!-- Content -->
+                <div class="space-y-5 lg:col-span-7">
+                    <!-- Trust Badge -->
+                    <div class="inline-flex items-center px-5 py-3 rounded-full shadow-lg bg-white/80 backdrop-blur-sm">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-sm font-medium text-gray-700 font-questrial">Đáng tin cậy #1 Việt Nam</span>
+                        </div>
+                        <div class="flex ml-4 space-x-1">
+                            <i class="text-xs text-yellow-400 fas fa-star"></i>
+                            <i class="text-xs text-yellow-400 fas fa-star"></i>
+                            <i class="text-xs text-yellow-400 fas fa-star"></i>
+                            <i class="text-xs text-yellow-400 fas fa-star"></i>
+                            <i class="text-xs text-yellow-400 fas fa-star"></i>
+                        </div>
+                    </div>
+
+                    <!-- Main Heading -->
+                    <div class="space-y-4">
+                        <h1 class="text-5xl font-bold leading-tight lg:text-6xl font-league-spartan">
+                            <span class="text-gray-900">Giải pháp </span>
+                            <span class="text-brand-blue">kế toán </span>
+                                -
+                            <span class="text-brand-gold">thành lập doanh nghiệp</span>
+                        </h1>
+                        <div class="w-24 h-1 rounded-full bg-brand-gold"></div>
+                    </div>
+                    
+                    <p class="max-w-2xl text-xl leading-relaxed text-gray-600 font-questrial">
+                        Đồng hành cùng hơn <span class="font-bold text-brand-blue">8,500+ doanh nghiệp</span> 
+                        với dịch vụ chuyên nghiệp, tiết kiệm thời gian và chi phí tối ưu nhất.
+                    </p>
+
+                    <!-- Key Benefits -->
+                    <div class="grid gap-6 md:grid-cols-3">
+                        <div class="flex items-center p-4 space-x-3 shadow-sm bg-white/60 backdrop-blur-sm rounded-2xl">
+                            <div class="flex items-center justify-center w-12 h-12 bg-green-500 rounded-xl">
+                                <i class="text-lg text-white fas fa-rocket"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 font-questrial">Nhanh chóng</div>
+                                <div class="text-sm text-gray-600">Hoàn thành trong 24h</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 space-x-3 shadow-sm bg-white/60 backdrop-blur-sm rounded-2xl">
+                            <div class="flex items-center justify-center w-12 h-12 bg-brand-blue rounded-xl">
+                                <i class="text-lg text-white fa-solid fa-shield-heart"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 font-questrial">Bảo mật</div>
+                                <div class="text-sm text-gray-600">An toàn tuyệt đối</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 space-x-3 shadow-sm bg-white/60 backdrop-blur-sm rounded-2xl">
+                            <div class="flex items-center justify-center w-12 h-12 bg-purple-500 rounded-xl">
+                                <i class="text-lg text-white fas fa-headset"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900 font-questrial">Hỗ trợ 24/7</div>
+                                <div class="text-sm text-gray-600">Luôn sẵn sàng</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col gap-4 pt-4 pb-4 sm:flex-row">
+                        <button class="px-8 py-2 text-lg font-semibold text-white transition-all duration-300 transform rounded-full shadow-xl bg-brand-blue hover:bg-blue-600 font-questrial hover:scale-105 hover:shadow-2xl group">
+                            <i class="mr-3 transition-transform fas fa-building group-hover:rotate-12"></i>Thành lập doanh nghiệp
+                        </button>
+                        <button class="px-8 py-2 text-lg font-semibold text-white transition-all duration-300 transform rounded-full shadow-xl bg-brand-gold hover:bg-yellow-500 font-questrial hover:scale-105 hover:shadow-2xl group">
+                            <i class="mr-3 transition-transform fas fa-calculator group-hover:rotate-12"></i>Dịch vụ kế toán
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visual -->
+                <div class="hidden lg:col-span-5 lg:block">
+                    <div class="relative">
+                        <!-- Main Illustration Container -->
+                        <div class="relative p-8 overflow-hidden shadow-lg bg-gradient-to-br from-blue-50 to-white rounded-2xl">
+                            <!-- Background Elements -->
+                            <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-brand-blue/10 blur-2xl"></div>
+                            <div class="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-brand-gold/10 blur-xl"></div>
+                            
+                            <!-- Illustration Content -->
+                            <div class="relative z-10">
+                                <!-- Main Monitor/Dashboard -->
+                                <div class="p-4 mb-6 transition-transform duration-300 transform bg-white shadow-lg rounded-xl rotate-3 hover:rotate-0">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="flex space-x-1">
+                                            <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                                            <div class="w-2 h-2 bg-yellow-400 rounded-full"></div>
+                                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                        </div>
+                                        <div class="text-xs text-gray-400 font-questrial">AccounTech Dashboard</div>
+                                    </div>
+                                    
+                                    <!-- Chart Area -->
+                                    <div class="p-4 mb-3 rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50">
+                                        <div class="flex items-end justify-between h-16 space-x-1">
+                                            <div class="w-3 h-8 rounded-sm bg-brand-blue"></div>
+                                            <div class="w-3 h-12 rounded-sm bg-brand-gold"></div>
+                                            <div class="w-3 h-6 bg-green-500 rounded-sm"></div>
+                                            <div class="w-3 h-10 bg-purple-500 rounded-sm"></div>
+                                            <div class="w-3 rounded-sm bg-brand-blue h-14"></div>
+                                            <div class="w-3 h-4 rounded-sm bg-brand-gold"></div>
+                                            <div class="w-3 h-16 bg-green-500 rounded-sm"></div>
+                                        </div>
+                                        <div class="mt-2 text-xs text-center text-gray-500 font-questrial">Doanh thu tháng</div>
+                                    </div>
+                                    
+                                    <!-- Stats Row -->
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="p-2 text-center rounded-lg bg-green-50">
+                                            <div class="text-sm font-bold text-green-600 font-league-spartan">8.5K+</div>
+                                            <div class="text-xs text-green-600 font-questrial">Khách hàng</div>
+                                        </div>
+                                        <div class="p-2 text-center rounded-lg bg-blue-50">
+                                            <div class="text-sm font-bold text-brand-blue font-league-spartan">99.9%</div>
+                                            <div class="text-xs text-brand-blue font-questrial">Hài lòng</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Side Elements -->
+                                <div class="flex items-center justify-between">
+                                    <!-- Calculator -->
+                                    <div class="p-3 transform bg-white rounded-lg shadow-md -rotate-12">
+                                        <div class="relative w-12 h-16 bg-gray-800 rounded-sm">
+                                            <div class="p-1 m-1 text-xs text-black bg-green-400 rounded-sm">8.5K</div>
+                                            <div class="grid grid-cols-3 gap-1 p-1">
+                                                <div class="w-2 h-2 bg-gray-600 rounded-sm"></div>
+                                                <div class="w-2 h-2 bg-gray-600 rounded-sm"></div>
+                                                <div class="w-2 h-2 bg-gray-600 rounded-sm"></div>
+                                                <div class="w-2 h-2 bg-gray-600 rounded-sm"></div>
+                                                <div class="w-2 h-2 bg-gray-600 rounded-sm"></div>
+                                                <div class="w-2 h-2 bg-gray-600 rounded-sm"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Document Stack -->
+                                    <div class="relative">
+                                        <div class="w-16 h-20 p-2 transform bg-white rounded-lg shadow-md rotate-6">
+                                            <div class="space-y-1">
+                                                <div class="w-full h-1 rounded bg-brand-blue"></div>
+                                                <div class="w-3/4 h-1 bg-gray-300 rounded"></div>
+                                                <div class="w-full h-1 bg-gray-300 rounded"></div>
+                                                <div class="w-2/3 h-1 bg-gray-300 rounded"></div>
+                                            </div>
+                                            <div class="absolute flex items-center justify-center w-4 h-4 bg-green-500 rounded-full -top-1 -right-1">
+                                                <i class="text-xs text-white fas fa-check"></i>
+                                            </div>
+                                        </div>
+                                        <div class="absolute w-16 h-20 p-2 bg-white rounded-lg shadow-sm top-1 left-1 -z-10">
+                                            <div class="space-y-1">
+                                                <div class="w-full h-1 rounded bg-brand-gold"></div>
+                                                <div class="w-3/4 h-1 bg-gray-200 rounded"></div>
+                                                <div class="w-full h-1 bg-gray-200 rounded"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Bottom Text -->
+                                <div class="mt-6 text-center">
+                                    <h3 class="mb-1 text-lg font-bold text-gray-900 font-cal-sans">Quản lý thông minh</h3>
+                                    <p class="text-sm text-gray-600 font-questrial">Dashboard tài chính hiện đại</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Icons -->
+                        <div class="absolute flex items-center justify-center w-12 h-12 rounded-full shadow-lg -top-4 -left-4 bg-brand-gold animate-bounce">
+                            <i class="text-white fas fa-trophy"></i>
+                        </div>
+                        <div class="absolute flex items-center justify-center w-12 h-12 rounded-full shadow-lg -bottom-4 -right-4 bg-brand-blue animate-pulse">
+                            <i class="text-white fas fa-medal"></i>
+                        </div>
+                        <div class="absolute flex items-center justify-center w-10 h-10 delay-500 bg-green-500 rounded-full shadow-md top-1/4 -right-6 animate-bounce">
+                            <i class="text-sm text-white fas fa-star"></i>
+                        </div>
+                        <div class="absolute flex items-center justify-center w-8 h-8 delay-700 bg-purple-500 rounded-full shadow-md bottom-1/4 -left-6 animate-pulse">
+                            <i class="text-xs text-white fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced Scroll Indicator -->
+        <div class="absolute transform -translate-x-1/2 bottom-3 left-1/2">
+            <div class="flex flex-col items-center animate-bounce">
+                <span class="mb-2 text-sm text-gray-500 font-questrial">Cuộn xuống</span>
+                <div class="flex justify-center w-6 h-10 border-2 rounded-full border-brand-blue">
+                    <div class="w-1 h-3 mt-2 rounded-full bg-brand-blue animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- DỊCH VỤ CHÍNH -->
+    <section class="py-10 bg-white">
+        <div class="container px-6 mx-auto">
+            <!-- Section Header -->
+            <div class="mb-16 text-center">
+                <div class="inline-flex items-center px-4 py-2 mb-6 rounded-full bg-blue-50">
+                    <i class="mr-2 fas fa-briefcase text-brand-blue"></i>
+                    <span class="text-sm font-medium font-questrial text-brand-blue">Dịch vụ chuyên nghiệp</span>
+                </div>
+                <h2 class="mb-6 text-4xl font-bold text-gray-900 lg:text-5xl font-league-spartan">
+                    Dịch vụ <span class="text-brand-blue">chính</span> của chúng tôi
+                </h2>
+                <p class="max-w-3xl mx-auto text-xl text-gray-600 font-questrial">
+                    Cung cấp giải pháp toàn diện từ thành lập doanh nghiệp đến dịch vụ kế toán chuyên nghiệp, 
+                    đáp ứng mọi nhu cầu của doanh nghiệp bạn.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid gap-12 lg:grid-cols-2">
+                <!-- Thành lập doanh nghiệp -->
+                <div class="p-8 transition-all duration-300 bg-blue-50 rounded-3xl hover:shadow-xl group">
+                    <div class="flex items-center mb-8">
+                        <div class="flex items-center justify-center w-16 h-16 mr-4 transition-transform bg-brand-blue rounded-2xl group-hover:scale-110">
+                            <i class="text-2xl text-white fas fa-building"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-1 text-2xl font-bold text-gray-900 font-cal-sans">Thành lập doanh nghiệp</h3>
+                            <p class="text-gray-600 font-questrial">Thủ tục nhanh chóng, pháp lý minh bạch</p>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-blue-100 rounded-xl group-hover/item:bg-brand-blue group-hover/item:scale-110">
+                                <i class="text-lg fas fa-handshake text-brand-blue group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Công ty TNHH</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Phù hợp cho doanh nghiệp vừa và nhỏ</p>
+                            <div class="flex items-center text-sm font-medium text-brand-blue">
+                                <span>Từ 1.5 triệu</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-blue-100 rounded-xl group-hover/item:bg-brand-blue group-hover/item:scale-110">
+                                <i class="text-lg fas fa-chart-line text-brand-blue group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Công ty cổ phần</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Dành cho doanh nghiệp lớn</p>
+                            <div class="flex items-center text-sm font-medium text-brand-blue">
+                                <span>Từ 2.0 triệu</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-blue-100 rounded-xl group-hover/item:bg-brand-blue group-hover/item:scale-110">
+                                <i class="text-lg fas fa-user-tie text-brand-blue group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Doanh nghiệp tư nhân</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Thủ tục đơn giản nhất</p>
+                            <div class="flex items-center text-sm font-medium text-brand-blue">
+                                <span>Từ 1.0 triệu</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-blue-100 rounded-xl group-hover/item:bg-brand-blue group-hover/item:scale-110">
+                                <i class="text-lg fas fa-edit text-brand-blue group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Thay đổi đăng ký</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Sửa đổi thông tin doanh nghiệp</p>
+                            <div class="flex items-center text-sm font-medium text-brand-blue">
+                                <span>Từ 800K</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button class="px-8 py-3 font-semibold text-white transition-all duration-300 transform rounded-full bg-brand-blue hover:bg-blue-600 font-questrial hover:scale-105">
+                            <i class="mr-2 fas fa-plus"></i>Xem chi tiết
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ kế toán -->
+                <div class="p-8 transition-all duration-300 bg-gold-50 rounded-3xl hover:shadow-xl group">
+                    <div class="flex items-center mb-8">
+                        <div class="flex items-center justify-center w-16 h-16 mr-4 transition-transform bg-brand-gold rounded-2xl group-hover:scale-110">
+                            <i class="text-2xl text-white fas fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-1 text-2xl font-bold text-gray-900 font-cal-sans">Dịch vụ kế toán</h3>
+                            <p class="text-gray-600 font-questrial">Quản lý tài chính chuyên nghiệp</p>
+                        </div>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2">
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-yellow-100 rounded-xl group-hover/item:bg-brand-gold group-hover/item:scale-110">
+                                <i class="text-lg fas fa-clipboard-list text-brand-gold group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Kế toán trọn gói</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Giải pháp toàn diện cho DN</p>
+                            <div class="flex items-center text-sm font-medium text-brand-gold">
+                                <span>Từ 1.2 triệu/tháng</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-yellow-100 rounded-xl group-hover/item:bg-brand-gold group-hover/item:scale-110">
+                                <i class="text-lg fas fa-file-invoice-dollar text-brand-gold group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Quyết toán thuế</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Báo cáo thuế chính xác</p>
+                            <div class="flex items-center text-sm font-medium text-brand-gold">
+                                <span>Từ 2.5 triệu</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-yellow-100 rounded-xl group-hover/item:bg-brand-gold group-hover/item:scale-110">
+                                <i class="text-lg fas fa-chart-bar text-brand-gold group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Báo cáo tài chính</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Phân tích chi tiết hiệu quả</p>
+                            <div class="flex items-center text-sm font-medium text-brand-gold">
+                                <span>Từ 1.8 triệu</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-6 transition-all duration-300 bg-white rounded-2xl hover:shadow-lg group/item">
+                            <div class="flex items-center justify-center w-12 h-12 mb-4 transition-all bg-yellow-100 rounded-xl group-hover/item:bg-brand-gold group-hover/item:scale-110">
+                                <i class="text-lg fas fa-lightbulb text-brand-gold group-hover/item:text-white"></i>
+                            </div>
+                            <h4 class="mb-2 font-semibold text-gray-900 font-questrial">Tư vấn thuế</h4>
+                            <p class="mb-4 text-sm text-gray-600 font-questrial">Tối ưu hóa nghĩa vụ thuế</p>
+                            <div class="flex items-center text-sm font-medium text-brand-gold">
+                                <span>Từ 500K/lần</span>
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/item:translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button class="px-8 py-3 font-semibold text-white transition-all duration-300 transform rounded-full bg-brand-gold hover:bg-yellow-500 font-questrial hover:scale-105">
+                            <i class="mr-2 fas fa-plus"></i>Xem chi tiết
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- TÍNH NĂNG NỔI BẬT -->
+    <section class="relative py-10 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-gold-50">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0">
+            <!-- Geometric shapes -->
+            <div class="absolute w-32 h-32 rounded-full top-10 left-10 bg-brand-blue/5 blur-2xl animate-pulse"></div>
+            <div class="absolute w-48 h-48 delay-1000 rounded-full top-40 right-20 bg-brand-gold/5 blur-3xl animate-pulse"></div>
+            <div class="absolute w-40 h-40 delay-500 rounded-full bottom-20 left-1/4 bg-purple-500/5 blur-2xl animate-pulse"></div>
+            <div class="absolute w-56 h-56 delay-700 rounded-full bottom-40 right-1/3 bg-green-500/5 blur-3xl animate-pulse"></div>
+            
+            <!-- Floating Icons -->
+            <div class="absolute text-5xl delay-300 top-20 left-1/5 text-brand-blue/10 animate-bounce">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="absolute text-4xl delay-700 top-1/3 right-1/4 text-brand-gold/10 animate-bounce">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="absolute text-6xl delay-1000 bottom-1/3 left-1/3 text-green-500/10 animate-bounce">
+                <i class="fas fa-shield-check"></i>
+            </div>
+            <div class="absolute text-5xl delay-500 bottom-20 right-1/5 text-purple-500/10 animate-bounce">
+                <i class="fas fa-gem"></i>
+            </div>
+            <div class="absolute text-4xl delay-200 top-1/2 left-1/6 text-blue-500/10 animate-bounce">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="absolute text-5xl top-2/3 right-1/6 text-yellow-500/10 animate-bounce delay-900">
+                <i class="fas fa-award"></i>
+            </div>
+            
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0 opacity-5">
+                <div class="grid h-full grid-cols-12 gap-4">
+                    <div class="bg-brand-blue/20"></div>
+                    <div class="bg-transparent"></div>
+                    <div class="bg-brand-gold/20"></div>
+                    <div class="bg-transparent"></div>
+                    <div class="bg-brand-blue/20"></div>
+                    <div class="bg-transparent"></div>
+                    <div class="bg-brand-gold/20"></div>
+                    <div class="bg-transparent"></div>
+                    <div class="bg-brand-blue/20"></div>
+                    <div class="bg-transparent"></div>
+                    <div class="bg-brand-gold/20"></div>
+                    <div class="bg-transparent"></div>
+                </div>
+            </div>
+            
+            <!-- Dotted Pattern -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                <div class="grid gap-8 p-8 grid-cols-20">
+                    <div class="w-2 h-2 rounded-full bg-brand-blue"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-blue"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-blue"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-blue"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-blue"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-gold"></div>
+                </div>
+            </div>
+            
+            <!-- Diagonal Lines -->
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-5">
+                <div class="absolute top-0 left-0 w-full h-1 origin-left transform bg-gradient-to-r from-transparent via-brand-blue to-transparent -rotate-12"></div>
+                <div class="absolute left-0 w-full h-1 origin-left transform top-20 bg-gradient-to-r from-transparent via-brand-gold to-transparent -rotate-12"></div>
+                <div class="absolute left-0 w-full h-1 origin-left transform top-40 bg-gradient-to-r from-transparent via-brand-blue to-transparent -rotate-12"></div>
+                <div class="absolute left-0 w-full h-1 origin-left transform top-60 bg-gradient-to-r from-transparent via-brand-gold to-transparent -rotate-12"></div>
+            </div>
+        </div>
+
+        <div class="container relative z-10 px-6 mx-auto">
+            <!-- Section Header -->
+            <div class="mb-16 text-center">
+                <div class="inline-flex items-center px-6 py-3 mb-6 border rounded-full shadow-lg bg-white/80 backdrop-blur-sm border-blue-100/50">
+                    <div class="flex items-center justify-center w-8 h-8 mr-3 rounded-full bg-gradient-to-r from-brand-gold to-yellow-500">
+                        <i class="text-sm text-white fas fa-gem"></i>
+                    </div>
+                    <span class="text-sm font-medium font-questrial text-brand-blue">Tại sao chọn chúng tôi</span>
+                    <div class="flex ml-3 space-x-1">
+                        <div class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></div>
+                        <div class="w-2 h-2 delay-200 rounded-full bg-brand-blue animate-pulse"></div>
+                        <div class="w-2 h-2 rounded-full bg-brand-gold animate-pulse delay-400"></div>
+                    </div>
+                </div>
+                <h2 class="mb-6 text-4xl font-bold text-gray-900 lg:text-5xl font-league-spartan">
+                    Tính năng <span class="relative text-brand-blue">
+                        nổi bật
+                        <div class="absolute left-0 w-full h-1 rounded-full -bottom-2 bg-gradient-to-r from-brand-gold to-yellow-500"></div>
+                    </span>
+                </h2>
+                <p class="max-w-3xl mx-auto text-xl text-gray-600 font-questrial">
+                    Những ưu điểm vượt trội giúp AccounTech trở thành đối tác đáng tin cậy 
+                    cho hơn 15,000+ doanh nghiệp trên toàn quốc.
+                </p>
+            </div>
+
+            <!-- Main Features Grid -->
+            <div class="grid gap-8 mb-16 lg:grid-cols-3">
+                <!-- Ưu điểm cạnh tranh -->
+                <div class="lg:col-span-2">
+                    <div class="relative p-8 overflow-hidden transition-all duration-300 border shadow-xl bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-2xl border-blue-100/50">
+                        <!-- Card Background Pattern -->
+                        <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-gradient-to-br from-brand-blue/5 to-transparent blur-2xl"></div>
+                        <div class="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-gradient-to-tr from-brand-gold/5 to-transparent blur-xl"></div>
+                        
+                        <div class="relative z-10 flex items-center mb-8">
+                            <div class="flex items-center justify-center w-16 h-16 mr-4 shadow-lg bg-gradient-to-br from-brand-blue to-blue-600 rounded-2xl">
+                                <i class="text-2xl text-white fas fa-rocket"></i>
+                            </div>
+                            <div>
+                                <h3 class="mb-1 text-2xl font-bold text-gray-900 font-cal-sans">Ưu điểm cạnh tranh</h3>
+                                <p class="text-gray-600 font-questrial">Vượt trội so với đối thủ</p>
+                            </div>
+                            <div class="hidden ml-auto space-x-2 md:flex">
+                                <div class="w-3 h-3 rounded-full bg-brand-blue animate-pulse"></div>
+                                <div class="w-3 h-3 delay-300 rounded-full bg-brand-gold animate-pulse"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse delay-600"></div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 grid md:grid-cols-2">
+                            <div class="flex items-start p-4 space-x-4 transition-all group rounded-2xl hover:bg-green-50/50">
+                                <div class="flex items-center justify-center flex-shrink-0 w-12 h-12 transition-all bg-green-100 shadow-sm rounded-xl group-hover:bg-green-500 group-hover:scale-110">
+                                    <i class="text-lg text-green-500 fas fa-bolt group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="flex items-center font-semibold text-gray-900 font-questrial">
+                                        Nhanh chóng
+                                    </h4>
+                                    <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                        Hoàn thành thủ tục trong 24-48h, nhanh nhất thị trường. 
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start p-4 space-x-4 transition-all group rounded-2xl hover:bg-blue-50/50">
+                                <div class="flex items-center justify-center flex-shrink-0 w-12 h-12 transition-all bg-blue-100 shadow-sm rounded-xl group-hover:bg-brand-blue group-hover:scale-110">
+                                    <i class="text-lg fas fa-award text-brand-blue group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="flex items-center font-semibold text-gray-900 font-questrial">
+                                        Uy tín
+                                    </h4>
+                                    <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                        10+ năm kinh nghiệm, được Bộ Tài chính công nhận. 
+                                        Đánh giá 5 sao từ khách hàng.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start p-4 space-x-4 transition-all group rounded-2xl hover:bg-yellow-50/50">
+                                <div class="flex items-center justify-center flex-shrink-0 w-12 h-12 transition-all bg-yellow-100 shadow-sm rounded-xl group-hover:bg-brand-gold group-hover:scale-110">
+                                    <i class="text-lg fas fa-dollar-sign text-brand-gold group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="flex items-center font-semibold text-gray-900 font-questrial">
+                                        Giá cả hợp lý
+                                    </h4>
+                                    <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                        Chi phí minh bạch, cạnh tranh nhất. Nhiều gói dịch vụ 
+                                        linh hoạt phù hợp mọi quy mô.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start p-4 space-x-4 transition-all group rounded-2xl hover:bg-purple-50/50">
+                                <div class="flex items-center justify-center flex-shrink-0 w-12 h-12 transition-all bg-purple-100 shadow-sm rounded-xl group-hover:bg-purple-500 group-hover:scale-110">
+                                    <i class="text-lg text-purple-500 fas fa-cogs group-hover:text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="flex items-center font-semibold text-gray-900 font-questrial">
+                                        Công nghệ hiện đại
+                                    </h4>
+                                    <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                        Hệ thống quản lý số hóa, theo dõi tiến độ real-time. 
+                                        App mobile tiện lợi.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kinh nghiệm -->
+                <div class="">
+                    <!-- Quick Contact -->
+                    <div class="relative p-8 overflow-hidden text-center text-white shadow-xl bg-gradient-to-br from-brand-blue to-blue-600 rounded-3xl">
+                        <!-- Background Pattern -->
+                        <div class="absolute top-0 right-0 w-24 h-24 rounded-full bg-white/10 blur-xl"></div>
+                        <div class="absolute bottom-0 left-0 w-20 h-20 rounded-full bg-brand-gold/20 blur-lg"></div>
+                        
+                        <div class="relative z-10">
+                            <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full shadow-lg bg-brand-gold animate-pulse">
+                                <i class="text-2xl text-white fas fa-phone"></i>
+                            </div>
+                            <h4 class="flex items-center justify-center mb-2 text-xl font-bold font-cal-sans">
+                                Cần tư vấn ngay?
+                                <i class="ml-2 text-sm fas fa-question-circle text-brand-gold"></i>
+                            </h4>
+                            <p class="mb-6 text-blue-100 font-questrial">Liên hệ hotline 24/7</p>
+                            <button class="px-6 py-3 font-semibold text-white transition-all duration-300 transform rounded-full shadow-lg bg-brand-gold hover:bg-yellow-500 font-questrial hover:scale-105">
+                                <i class="mr-2 fas fa-phone"></i>0123.456.789
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- QUY TRÌNH LÀM VIỆC -->
+<section class="relative py-20 overflow-hidden bg-gradient-to-br from-white via-blue-50 to-gold-50">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0">
+        <!-- Flowing Lines -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 400C300 200 600 600 1200 300" stroke="#004B88" stroke-width="2" stroke-dasharray="10,5"/>
+                <path d="M0 300C400 100 800 500 1200 200" stroke="#C48429" stroke-width="2" stroke-dasharray="8,4"/>
+            </svg>
+        </div>
+        
+        <!-- Geometric Shapes -->
+        <div class="absolute w-64 h-64 rounded-full top-20 right-20 bg-brand-blue/5 blur-3xl animate-pulse"></div>
+        <div class="absolute w-48 h-48 delay-1000 rounded-full bottom-20 left-20 bg-brand-gold/5 blur-2xl animate-pulse"></div>
+        
+        <!-- Floating Process Icons -->
+        <div class="absolute text-4xl delay-300 top-32 left-1/6 text-brand-blue/10 animate-bounce">
+            <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div class="absolute text-5xl delay-700 bottom-40 right-1/4 text-brand-gold/10 animate-bounce">
+            <i class="fas fa-handshake"></i>
+        </div>
+    </div>
+
+    <div class="container relative z-10 px-6 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-16 text-center">
+            <div class="inline-flex items-center px-6 py-3 mb-6 border rounded-full shadow-lg bg-white/80 backdrop-blur-sm border-blue-100/50">
+                <div class="flex items-center justify-center w-8 h-8 mr-3 rounded-full bg-gradient-to-r from-brand-blue to-blue-600">
+                    <i class="text-sm text-white fas fa-route"></i>
+                </div>
+                <span class="text-sm font-medium font-questrial text-brand-blue">Quy trình chuyên nghiệp</span>
+                <div class="flex ml-3 space-x-1">
+                    <div class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></div>
+                    <div class="w-2 h-2 delay-200 rounded-full bg-brand-gold animate-pulse"></div>
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse delay-400"></div>
+                    <div class="w-2 h-2 bg-purple-500 rounded-full animate-pulse delay-600"></div>
+                </div>
+            </div>
+            <h2 class="mb-6 text-4xl font-bold text-gray-900 lg:text-5xl font-league-spartan">
+                Quy trình <span class="relative text-brand-blue">
+                    làm việc
+                    <div class="absolute left-0 w-full h-1 rounded-full -bottom-2 bg-gradient-to-r from-brand-gold to-yellow-500"></div>
+                </span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-xl text-gray-600 font-questrial">
+                Quy trình 4 bước đơn giản, minh bạch và hiệu quả. Hoàn thành trong 24-48h.
+            </p>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="relative">
+            <!-- Connection Line -->
+            <div class="absolute left-0 hidden w-full h-1 rounded-full lg:block top-16 bg-gradient-to-r from-brand-blue via-brand-gold via-green-500 to-purple-500 opacity-20"></div>
+            
+            <div class="grid gap-8 lg:grid-cols-4">
+                <!-- Step 1: Tiếp nhận yêu cầu -->
+                <div class="relative group">
+                    <div class="relative p-6 transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-blue-100/50 group-hover:-translate-y-1">
+                        <!-- Step Number -->
+                        <div class="absolute z-10 flex items-center justify-center w-10 h-10 rounded-full shadow-lg -top-3 -left-3 bg-brand-blue">
+                            <span class="font-bold text-white font-league-spartan">1</span>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="relative z-10 pt-4 text-center">
+                            <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform shadow-md bg-brand-blue rounded-2xl group-hover:scale-110">
+                                <i class="text-2xl text-white fas fa-clipboard-check"></i>
+                            </div>
+                            <h3 class="mb-3 text-lg font-bold text-gray-900 font-cal-sans">
+                                Tiếp nhận yêu cầu
+                            </h3>
+                            <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                Tư vấn chi tiết nhu cầu và đưa ra giải pháp phù hợp nhất.
+                            </p>
+                        </div>
+                        
+                        <!-- Arrow -->
+                        <div class="absolute hidden text-xl transform -translate-y-1/2 lg:block -right-6 top-1/2 text-brand-blue animate-pulse">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Thu thập hồ sơ -->
+                <div class="relative group">
+                    <div class="relative p-6 transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-gold-100/50 group-hover:-translate-y-1">
+                        <!-- Step Number -->
+                        <div class="absolute z-10 flex items-center justify-center w-10 h-10 rounded-full shadow-lg -top-3 -left-3 bg-brand-gold">
+                            <span class="font-bold text-white font-league-spartan">2</span>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="relative z-10 pt-4 text-center">
+                            <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform shadow-md bg-brand-gold rounded-2xl group-hover:scale-110">
+                                <i class="text-2xl text-white fas fa-file-alt"></i>
+                            </div>
+                            <h3 class="mb-3 text-lg font-bold text-gray-900 font-cal-sans">
+                                Thu thập hồ sơ
+                            </h3>
+                            <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                Hướng dẫn chuẩn bị giấy tờ và hỗ trợ hoàn thiện hồ sơ.
+                            </p>
+                        </div>
+                        
+                        <!-- Arrow -->
+                        <div class="absolute hidden text-xl transform -translate-y-1/2 lg:block -right-6 top-1/2 text-brand-gold animate-pulse">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Thực hiện dịch vụ -->
+                <div class="relative group">
+                    <div class="relative p-6 transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-green-100/50 group-hover:-translate-y-1">
+                        <!-- Step Number -->
+                        <div class="absolute z-10 flex items-center justify-center w-10 h-10 bg-green-500 rounded-full shadow-lg -top-3 -left-3">
+                            <span class="font-bold text-white font-league-spartan">3</span>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="relative z-10 pt-4 text-center">
+                            <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform bg-green-500 shadow-md rounded-2xl group-hover:scale-110">
+                                <i class="text-2xl text-white fas fa-cogs"></i>
+                            </div>
+                            <h3 class="mb-3 text-lg font-bold text-gray-900 font-cal-sans">
+                                Thực hiện dịch vụ
+                            </h3>
+                            <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                Xử lý hồ sơ nhanh chóng và cập nhật tiến độ liên tục.
+                            </p>
+                        </div>
+                        
+                        <!-- Arrow -->
+                        <div class="absolute hidden text-xl text-green-500 transform -translate-y-1/2 lg:block -right-6 top-1/2 animate-pulse">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Bàn giao kết quả -->
+                <div class="relative group">
+                    <div class="relative p-6 transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-purple-100/50 group-hover:-translate-y-1">
+                        <!-- Step Number -->
+                        <div class="absolute z-10 flex items-center justify-center w-10 h-10 bg-purple-500 rounded-full shadow-lg -top-3 -left-3">
+                            <span class="font-bold text-white font-league-spartan">4</span>
+                        </div>
+                        
+                        <!-- Content -->
+                        <div class="relative z-10 pt-4 text-center">
+                            <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform bg-purple-500 shadow-md rounded-2xl group-hover:scale-110">
+                                <i class="text-2xl text-white fas fa-handshake"></i>
+                            </div>
+                            <h3 class="mb-3 text-lg font-bold text-gray-900 font-cal-sans">
+                                Bàn giao kết quả
+                            </h3>
+                            <p class="text-sm leading-relaxed text-gray-600 font-questrial">
+                                Bàn giao hồ sơ hoàn chỉnh và hỗ trợ hướng dẫn sử dụng.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="mt-16 text-center">
+            <div class="relative p-8 overflow-hidden text-white shadow-2xl bg-gradient-to-r from-brand-blue to-blue-600 rounded-3xl">
+                <!-- Background Pattern -->
+                <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-brand-gold/20 blur-xl"></div>
+                
+                <div class="relative z-10">
+                    <h3 class="flex items-center justify-center mb-4 text-3xl font-bold font-cal-sans">
+                        Bắt đầu ngay hôm nay
+                        <i class="ml-3 text-2xl fas fa-rocket text-brand-gold"></i>
+                    </h3>
+                    <p class="max-w-2xl mx-auto mb-8 text-lg text-blue-100 font-questrial">
+                        Liên hệ ngay để được tư vấn miễn phí và nhận báo giá ưu đãi nhất
+                    </p>
+                    <div class="flex flex-col justify-center gap-4 sm:flex-row">
+                        <button class="px-8 py-4 font-semibold text-white transition-all duration-300 transform rounded-full shadow-lg bg-brand-gold hover:bg-yellow-500 font-questrial hover:scale-105">
+                            <i class="mr-3 fas fa-phone"></i>Gọi ngay: 0123.456.789
+                        </button>
+                        <button class="px-8 py-4 font-semibold transition-all duration-300 transform bg-white rounded-full shadow-lg hover:bg-gray-100 text-brand-blue font-questrial hover:scale-105">
+                            <i class="mr-3 fas fa-comments"></i>Tư vấn trực tuyến
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- BẢNG GIÁ/GÓI DỊCH VỤ -->
+<section class="relative py-10 overflow-hidden bg-gradient-to-br from-gray-50 via-white to-blue-50">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0">
+        <!-- Geometric Shapes -->
+        <div class="absolute w-64 h-64 rounded-full top-10 left-10 bg-brand-blue/5 blur-3xl animate-pulse"></div>
+        <div class="absolute w-48 h-48 delay-1000 rounded-full bottom-10 right-10 bg-brand-gold/5 blur-2xl animate-pulse"></div>
+        <div class="absolute delay-500 transform -translate-x-1/2 -translate-y-1/2 rounded-full top-1/2 left-1/2 w-96 h-96 bg-green-500/5 blur-3xl animate-pulse"></div>
+        
+        <!-- Floating Price Icons -->
+        <div class="absolute text-5xl delay-300 top-20 right-1/4 text-brand-blue/10 animate-bounce">
+            <i class="fas fa-tags"></i>
+        </div>
+        <div class="absolute text-4xl delay-700 bottom-20 left-1/4 text-brand-gold/10 animate-bounce">
+            <i class="fas fa-dollar-sign"></i>
+        </div>
+        <div class="absolute text-6xl delay-1000 top-1/3 left-1/6 text-green-500/10 animate-bounce">
+            <i class="fas fa-gem"></i>
+        </div>
+        
+        <!-- Grid Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="grid h-full grid-cols-8 gap-4">
+                <div class="bg-brand-blue/20"></div>
+                <div class="bg-transparent"></div>
+                <div class="bg-brand-gold/20"></div>
+                <div class="bg-transparent"></div>
+                <div class="bg-green-500/20"></div>
+                <div class="bg-transparent"></div>
+                <div class="bg-brand-blue/20"></div>
+                <div class="bg-transparent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container relative z-10 px-6 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-16 text-center">
+            <div class="inline-flex items-center px-6 py-3 mb-6 border rounded-full shadow-lg bg-white/80 backdrop-blur-sm border-blue-100/50">
+                <div class="flex items-center justify-center w-8 h-8 mr-3 rounded-full bg-gradient-to-r from-brand-gold to-yellow-500">
+                    <i class="text-sm text-white fas fa-dollar-sign"></i>
+                </div>
+                <span class="text-sm font-medium font-questrial text-brand-blue">Bảng giá minh bạch</span>
+                <div class="flex ml-3 space-x-1">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <div class="w-2 h-2 delay-200 rounded-full bg-brand-gold animate-pulse"></div>
+                    <div class="w-2 h-2 rounded-full bg-brand-blue animate-pulse delay-400"></div>
+                </div>
+            </div>
+            <h2 class="mb-6 text-4xl font-bold text-gray-900 lg:text-5xl font-league-spartan">
+                Gói <span class="relative text-brand-blue">
+                    dịch vụ
+                    <div class="absolute left-0 w-full h-1 rounded-full -bottom-2 bg-gradient-to-r from-brand-gold to-yellow-500"></div>
+                </span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-xl text-gray-600 font-questrial">
+                Chọn gói dịch vụ phù hợp với nhu cầu và quy mô doanh nghiệp của bạn. 
+                Giá cả minh bạch, không phát sinh chi phí.
+            </p>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="grid gap-8 mb-16 lg:grid-cols-3">
+            <!-- Gói Cơ bản -->
+            <div class="relative group">
+                <div class="relative p-8 overflow-hidden transition-all duration-500 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-2xl border-blue-100/50 group-hover:-translate-y-2">
+                    <!-- Background -->
+                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-brand-blue/5 blur-2xl"></div>
+                    
+                    <!-- Header -->
+                    <div class="relative z-10 mb-8 text-center">
+                        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform shadow-lg bg-brand-blue rounded-2xl group-hover:scale-110">
+                            <i class="text-2xl text-white fas fa-rocket"></i>
+                        </div>
+                        <h3 class="mb-2 text-2xl font-bold text-gray-900 font-cal-sans">Gói Cơ bản</h3>
+                        <p class="text-sm text-gray-600 font-questrial">Phù hợp doanh nghiệp nhỏ</p>
+                        
+                        <!-- Price -->
+                        <div class="mt-6">
+                            <div class="flex items-center justify-center">
+                                <span class="text-4xl font-bold font-league-spartan text-brand-blue">1.5</span>
+                                <div class="ml-2 text-left">
+                                    <div class="text-lg font-semibold text-brand-blue">triệu</div>
+                                    <div class="text-xs text-gray-500">VNĐ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="relative z-10 mb-8 space-y-4">
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-blue"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Thành lập công ty TNHH</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-blue"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Đăng ký kinh doanh</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-blue"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Khắc dấu công ty</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-blue"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Hỗ trợ mở tài khoản ngân hàng</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-blue"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Tư vấn cơ bản</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="relative z-10">
+                        <button class="w-full py-3 font-semibold text-white transition-all duration-300 transform shadow-lg bg-brand-blue hover:bg-blue-600 rounded-2xl font-questrial hover:scale-105">
+                            <i class="mr-2 fas fa-shopping-cart"></i>Chọn gói
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gói Tiêu chuẩn (Popular) -->
+            <div class="relative group">
+                <!-- Popular Badge -->
+                <div class="absolute z-20 transform -translate-x-1/2 -top-4 left-1/2">
+                    <div class="px-6 py-2 text-sm font-semibold text-white rounded-full shadow-lg bg-brand-gold font-questrial">
+                        <i class="mr-1 fas fa-star"></i>Phổ biến nhất
+                    </div>
+                </div>
+                
+                <div class="relative p-8 overflow-hidden transition-all duration-500 transform scale-105 border-2 shadow-xl bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-2xl border-brand-gold group-hover:-translate-y-2">
+                    <!-- Background -->
+                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-brand-gold/10 blur-2xl"></div>
+                    
+                    <!-- Header -->
+                    <div class="relative z-10 mb-8 text-center">
+                        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform shadow-lg bg-brand-gold rounded-2xl group-hover:scale-110">
+                            <i class="text-2xl text-white fas fa-star"></i>
+                        </div>
+                        <h3 class="mb-2 text-2xl font-bold text-gray-900 font-cal-sans">Gói Tiêu chuẩn</h3>
+                        <p class="text-sm text-gray-600 font-questrial">Lựa chọn tối ưu nhất</p>
+                        
+                        <!-- Price -->
+                        <div class="mt-6">
+                            <div class="flex items-center justify-center">
+                                <span class="text-4xl font-bold font-league-spartan text-brand-gold">2.8</span>
+                                <div class="ml-2 text-left">
+                                    <div class="text-lg font-semibold text-brand-gold">triệu</div>
+                                    <div class="text-xs text-gray-500">VNĐ</div>
+                                </div>
+                            </div>
+                            <div class="mt-1 text-xs text-gray-500">Tiết kiệm 500K</div>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="relative z-10 mb-8 space-y-4">
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-gold"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Tất cả tính năng gói cơ bản</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-gold"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Kế toán trọn gói 3 tháng</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-gold"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Báo cáo thuế định kỳ</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-gold"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Tư vấn pháp lý miễn phí</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-check-circle text-brand-gold"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Hỗ trợ ưu tiên</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 fas fa-crown text-brand-gold"></i>
+                            <span class="text-sm font-semibold text-gray-700 font-questrial">Bảo hành 12 tháng</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="relative z-10">
+                        <button class="w-full py-3 font-semibold text-white transition-all duration-300 transform shadow-lg bg-brand-gold hover:bg-yellow-500 rounded-2xl font-questrial hover:scale-105">
+                            <i class="mr-2 fas fa-star"></i>Chọn gói phổ biến
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gói Cao cấp -->
+            <div class="relative group">
+                <div class="relative p-8 overflow-hidden transition-all duration-500 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-2xl border-green-100/50 group-hover:-translate-y-2">
+                    <!-- Background -->
+                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-green-500/5 blur-2xl"></div>
+                    
+                    <!-- Header -->
+                    <div class="relative z-10 mb-8 text-center">
+                        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 transition-transform bg-green-500 shadow-lg rounded-2xl group-hover:scale-110">
+                            <i class="text-2xl text-white fas fa-gem"></i>
+                        </div>
+                        <h3 class="mb-2 text-2xl font-bold text-gray-900 font-cal-sans">Gói Cao cấp</h3>
+                        <p class="text-sm text-gray-600 font-questrial">Dành cho doanh nghiệp lớn</p>
+                        
+                        <!-- Price -->
+                        <div class="mt-6">
+                            <div class="flex items-center justify-center">
+                                <span class="text-4xl font-bold text-green-600 font-league-spartan">4.5</span>
+                                <div class="ml-2 text-left">
+                                    <div class="text-lg font-semibold text-green-600">triệu</div>
+                                    <div class="text-xs text-gray-500">VNĐ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="relative z-10 mb-8 space-y-4">
+                        <div class="flex items-center">
+                            <i class="mr-3 text-green-500 fas fa-check-circle"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Tất cả tính năng gói tiêu chuẩn</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 text-green-500 fas fa-check-circle"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Kế toán trọn gói 6 tháng</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 text-green-500 fas fa-check-circle"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Quyết toán thuế năm</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 text-green-500 fas fa-check-circle"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Tư vấn tối ưu thuế</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 text-green-500 fas fa-check-circle"></i>
+                            <span class="text-sm text-gray-700 font-questrial">Chuyên viên riêng</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="mr-3 text-green-500 fas fa-gem"></i>
+                            <span class="text-sm font-semibold text-gray-700 font-questrial">VIP Support 24/7</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="relative z-10">
+                        <button class="w-full py-3 font-semibold text-white transition-all duration-300 transform bg-green-500 shadow-lg hover:bg-green-600 rounded-2xl font-questrial hover:scale-105">
+                            <i class="mr-2 fas fa-gem"></i>Chọn gói cao cấp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- KHÁCH HÀNG & ĐÁNH GIÁ -->
+<section class="relative py-20 overflow-hidden bg-gradient-to-br from-blue-50 via-white to-gold-50">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0">
+        <!-- Geometric Shapes -->
+        <div class="absolute w-64 h-64 rounded-full top-20 left-20 bg-brand-blue/5 blur-3xl animate-pulse"></div>
+        <div class="absolute w-48 h-48 delay-1000 rounded-full bottom-20 right-20 bg-brand-gold/5 blur-2xl animate-pulse"></div>
+        <div class="absolute delay-500 transform -translate-x-1/2 -translate-y-1/2 rounded-full top-1/2 left-1/2 w-96 h-96 bg-green-500/5 blur-3xl animate-pulse"></div>
+        
+        <!-- Floating Review Icons -->
+        <div class="absolute text-5xl delay-300 top-32 right-1/4 text-brand-blue/10 animate-bounce">
+            <i class="fas fa-quote-left"></i>
+        </div>
+        <div class="absolute text-4xl delay-700 bottom-32 left-1/4 text-brand-gold/10 animate-bounce">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="absolute text-6xl delay-1000 top-1/3 left-1/6 text-green-500/10 animate-bounce">
+            <i class="fas fa-thumbs-up"></i>
+        </div>
+        <div class="absolute text-5xl delay-500 bottom-1/3 right-1/6 text-purple-500/10 animate-bounce">
+            <i class="fas fa-star"></i>
+        </div>
+        
+        <!-- Stars Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="grid grid-cols-12 gap-8 p-8">
+                <i class="text-sm text-yellow-400 fas fa-star"></i>
+                <i class="text-xs text-yellow-400 fas fa-star"></i>
+                <i class="text-sm text-yellow-400 fas fa-star"></i>
+                <i class="text-xs text-yellow-400 fas fa-star"></i>
+                <i class="text-sm text-yellow-400 fas fa-star"></i>
+                <i class="text-xs text-yellow-400 fas fa-star"></i>
+                <i class="text-sm text-yellow-400 fas fa-star"></i>
+                <i class="text-xs text-yellow-400 fas fa-star"></i>
+                <i class="text-sm text-yellow-400 fas fa-star"></i>
+                <i class="text-xs text-yellow-400 fas fa-star"></i>
+                <i class="text-sm text-yellow-400 fas fa-star"></i>
+                <i class="text-xs text-yellow-400 fas fa-star"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="container relative z-10 px-6 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-16 text-center">
+            <div class="inline-flex items-center px-6 py-3 mb-6 border rounded-full shadow-lg bg-white/80 backdrop-blur-sm border-blue-100/50">
+                <div class="flex items-center justify-center w-8 h-8 mr-3 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-500">
+                    <i class="text-sm text-white fas fa-star"></i>
+                </div>
+                <span class="text-sm font-medium font-questrial text-brand-blue">Khách hàng tin tưởng</span>
+                <div class="flex ml-3 space-x-1">
+                    <i class="text-xs text-yellow-400 fas fa-star"></i>
+                    <i class="text-xs text-yellow-400 fas fa-star"></i>
+                    <i class="text-xs text-yellow-400 fas fa-star"></i>
+                    <i class="text-xs text-yellow-400 fas fa-star"></i>
+                    <i class="text-xs text-yellow-400 fas fa-star"></i>
+                </div>
+            </div>
+            <h2 class="mb-6 text-4xl font-bold text-gray-900 lg:text-5xl font-league-spartan">
+                Khách hàng & <span class="relative text-brand-blue">
+                    đánh giá
+                    <div class="absolute left-0 w-full h-1 rounded-full -bottom-2 bg-gradient-to-r from-brand-gold to-yellow-500"></div>
+                </span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-xl text-gray-600 font-questrial">
+                Hơn 15,000+ doanh nghiệp đã tin tưởng và đồng hành cùng AccounTech. 
+                Đánh giá 5 sao từ khách hàng trên toàn quốc.
+            </p>
+        </div>
+
+
+        <!-- Testimonials -->
+        <div class="mb-16">
+            <div class="mb-12 text-center">
+                <h3 class="flex items-center justify-center mb-4 text-3xl font-bold text-gray-900 font-cal-sans">
+                    Phản hồi từ khách hàng
+                    <i class="ml-3 text-2xl fas fa-comments text-brand-blue"></i>
+                </h3>
+                <p class="text-gray-600 font-questrial">Những chia sẻ chân thật từ khách hàng đã sử dụng dịch vụ</p>
+            </div>
+            
+            <div class="grid gap-8 lg:grid-cols-3">
+                <!-- Testimonial 1 -->
+                <div class="group">
+                    <div class="relative p-8 overflow-hidden transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-blue-100/50 group-hover:-translate-y-1">
+                        <!-- Background -->
+                        <div class="absolute top-0 right-0 w-24 h-24 rounded-full bg-brand-blue/5 blur-xl"></div>
+                        
+                        <!-- Quote Icon -->
+                        <div class="absolute text-4xl top-6 left-6 text-brand-blue/20">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        
+                        <div class="relative z-10 pt-8">
+                            <!-- Stars -->
+                            <div class="flex justify-center mb-4">
+                                <i class="text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                            </div>
+                            
+                            <!-- Review Text -->
+                            <p class="mb-6 leading-relaxed text-center text-gray-700 font-questrial">
+                                "Dịch vụ rất chuyên nghiệp và nhanh chóng. Chỉ trong 24h đã hoàn thành 
+                                thủ tục thành lập công ty. Đội ngũ tư vấn nhiệt tình, hỗ trợ tận tình."
+                            </p>
+                            
+                            <!-- Customer Info -->
+                            <div class="text-center">
+                                <div class="flex items-center justify-center w-16 h-16 mx-auto mb-3 rounded-full shadow-md bg-brand-blue">
+                                    <i class="text-xl text-white fas fa-user"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900 font-questrial">Nguyễn Văn A</h4>
+                                <p class="text-sm text-gray-600 font-questrial">Giám đốc ABC Company</p>
+                                <div class="mt-1 text-xs font-medium text-brand-blue">Thành lập TNHH</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="group">
+                    <div class="relative p-8 overflow-hidden transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-gold-100/50 group-hover:-translate-y-1">
+                        <!-- Background -->
+                        <div class="absolute top-0 right-0 w-24 h-24 rounded-full bg-brand-gold/5 blur-xl"></div>
+                        
+                        <!-- Quote Icon -->
+                        <div class="absolute text-4xl top-6 left-6 text-brand-gold/20">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        
+                        <div class="relative z-10 pt-8">
+                            <!-- Stars -->
+                            <div class="flex justify-center mb-4">
+                                <i class="text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                            </div>
+                            
+                            <!-- Review Text -->
+                            <p class="mb-6 leading-relaxed text-center text-gray-700 font-questrial">
+                                "Dịch vụ kế toán trọn gói rất tiện lợi. Báo cáo luôn chính xác, 
+                                đúng hạn. Giá cả hợp lý, tiết kiệm được nhiều chi phí cho công ty."
+                            </p>
+                            
+                            <!-- Customer Info -->
+                            <div class="text-center">
+                                <div class="flex items-center justify-center w-16 h-16 mx-auto mb-3 rounded-full shadow-md bg-brand-gold">
+                                    <i class="text-xl text-white fas fa-user-tie"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900 font-questrial">Trần Thị B</h4>
+                                <p class="text-sm text-gray-600 font-questrial">CEO XYZ Enterprise</p>
+                                <div class="mt-1 text-xs font-medium text-brand-gold">Kế toán trọn gói</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="group">
+                    <div class="relative p-8 overflow-hidden transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-green-100/50 group-hover:-translate-y-1">
+                        <!-- Background -->
+                        <div class="absolute top-0 right-0 w-24 h-24 rounded-full bg-green-500/5 blur-xl"></div>
+                        
+                        <!-- Quote Icon -->
+                        <div class="absolute text-4xl top-6 left-6 text-green-500/20">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        
+                        <div class="relative z-10 pt-8">
+                            <!-- Stars -->
+                            <div class="flex justify-center mb-4">
+                                <i class="text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                                <i class="ml-1 text-lg text-yellow-400 fas fa-star"></i>
+                            </div>
+                            
+                            <!-- Review Text -->
+                            <p class="mb-6 leading-relaxed text-center text-gray-700 font-questrial">
+                                "Tư vấn rất chi tiết và dễ hiểu. Hỗ trợ sau dịch vụ tốt, 
+                                luôn giải đáp thắc mắc nhanh chóng. Rất hài lòng với dịch vụ."
+                            </p>
+                            
+                            <!-- Customer Info -->
+                            <div class="text-center">
+                                <div class="flex items-center justify-center w-16 h-16 mx-auto mb-3 bg-green-500 rounded-full shadow-md">
+                                    <i class="text-xl text-white fas fa-user-circle"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900 font-questrial">Lê Văn C</h4>
+                                <p class="text-sm text-gray-600 font-questrial">Founder DEF Startup</p>
+                                <div class="mt-1 text-xs font-medium text-green-600">Tư vấn thuế</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="relative p-8 overflow-hidden border shadow-xl bg-white/90 backdrop-blur-sm rounded-3xl border-blue-100/50">
+            <!-- Background -->
+            <div class="absolute top-0 left-0 w-40 h-40 rounded-full bg-brand-blue/5 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-32 h-32 rounded-full bg-brand-gold/5 blur-2xl"></div>
+            
+            <div class="relative z-10 mb-8 text-center">
+                <h3 class="flex items-center justify-center mb-4 text-3xl font-bold text-gray-900 font-cal-sans">
+                    Số liệu ấn tượng
+                    <i class="ml-3 text-2xl fas fa-chart-bar text-brand-blue"></i>
+                </h3>
+                <p class="text-gray-600 font-questrial">Những con số chứng minh chất lượng dịch vụ</p>
+            </div>
+            
+            <div class="relative z-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+                <div class="text-center group">
+                    <div class="flex items-center justify-center w-20 h-20 mx-auto mb-4 transition-transform shadow-lg bg-brand-blue rounded-3xl group-hover:scale-110">
+                        <i class="text-2xl text-white fas fa-building"></i>
+                    </div>
+                    <div class="mb-2 text-4xl font-bold font-league-spartan text-brand-blue">8,500+</div>
+                    <div class="font-medium text-gray-600 font-questrial">Doanh nghiệp thành lập</div>
+                    <div class="mt-1 text-xs font-medium text-green-600">
+                        <i class="mr-1 fas fa-arrow-up"></i>+15% so với năm trước
+                    </div>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="flex items-center justify-center w-20 h-20 mx-auto mb-4 transition-transform shadow-lg bg-brand-gold rounded-3xl group-hover:scale-110">
+                        <i class="text-2xl text-white fas fa-users"></i>
+                    </div>
+                    <div class="mb-2 text-4xl font-bold font-league-spartan text-brand-gold">15,000+</div>
+                    <div class="font-medium text-gray-600 font-questrial">Khách hàng tin tưởng</div>
+                    <div class="mt-1 text-xs font-medium text-green-600">
+                        <i class="mr-1 fas fa-arrow-up"></i>+22% so với năm trước
+                    </div>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="flex items-center justify-center w-20 h-20 mx-auto mb-4 transition-transform bg-green-500 shadow-lg rounded-3xl group-hover:scale-110">
+                        <i class="text-2xl text-white fas fa-star"></i>
+                    </div>
+                    <div class="mb-2 text-4xl font-bold text-green-600 font-league-spartan">99.9%</div>
+                    <div class="font-medium text-gray-600 font-questrial">Tỷ lệ hài lòng</div>
+                    <div class="mt-1 text-xs font-medium text-green-600">
+                        <i class="mr-1 fas fa-check-circle"></i>Duy trì ổn định
+                    </div>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="flex items-center justify-center w-20 h-20 mx-auto mb-4 transition-transform bg-purple-500 shadow-lg rounded-3xl group-hover:scale-110">
+                        <i class="text-2xl text-white fas fa-medal"></i>
+                    </div>
+                    <div class="mb-2 text-4xl font-bold text-purple-600 font-league-spartan">10+</div>
+                    <div class="font-medium text-gray-600 font-questrial">Năm kinh nghiệm</div>
+                    <div class="mt-1 text-xs font-medium text-brand-blue">
+                        <i class="mr-1 fas fa-history"></i>Từ năm 2014
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- TIN TỨC & KIẾN THỨC -->
+<!-- TIN TỨC & KIẾN THỨC -->
+<section class="relative py-20 overflow-hidden bg-gradient-to-br from-white via-blue-50 to-gray-50">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0">
+        <!-- Geometric Shapes -->
+        <div class="absolute w-64 h-64 rounded-full top-20 right-20 bg-brand-blue/5 blur-3xl animate-pulse"></div>
+        <div class="absolute w-48 h-48 delay-1000 rounded-full bottom-20 left-20 bg-brand-gold/5 blur-2xl animate-pulse"></div>
+        
+        <!-- Floating News Icons -->
+        <div class="absolute text-5xl delay-300 top-32 left-1/4 text-brand-blue/10 animate-bounce">
+            <i class="fas fa-newspaper"></i>
+        </div>
+        <div class="absolute text-4xl delay-700 bottom-32 right-1/4 text-brand-gold/10 animate-bounce">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="absolute text-6xl delay-1000 top-1/2 right-1/6 text-green-500/10 animate-bounce">
+            <i class="fas fa-book-open"></i>
+        </div>
+        
+        <!-- Document Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="grid grid-cols-10 gap-6 p-8">
+                <i class="text-lg fas fa-file-alt text-brand-blue"></i>
+                <i class="text-sm fas fa-file-alt text-brand-gold"></i>
+                <i class="text-lg text-green-500 fas fa-file-alt"></i>
+                <i class="text-sm text-purple-500 fas fa-file-alt"></i>
+                <i class="text-lg fas fa-file-alt text-brand-blue"></i>
+                <i class="text-sm fas fa-file-alt text-brand-gold"></i>
+                <i class="text-lg text-green-500 fas fa-file-alt"></i>
+                <i class="text-sm text-purple-500 fas fa-file-alt"></i>
+                <i class="text-lg fas fa-file-alt text-brand-blue"></i>
+                <i class="text-sm fas fa-file-alt text-brand-gold"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="container relative z-10 px-6 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-16 text-center">
+            <div class="inline-flex items-center px-6 py-3 mb-6 border rounded-full shadow-lg bg-white/80 backdrop-blur-sm border-blue-100/50">
+                <div class="flex items-center justify-center w-8 h-8 mr-3 rounded-full bg-gradient-to-r from-brand-blue to-blue-600">
+                    <i class="text-sm text-white fas fa-newspaper"></i>
+                </div>
+                <span class="text-sm font-medium font-questrial text-brand-blue">Cập nhật liên tục</span>
+                <div class="flex ml-3 space-x-1">
+                    <div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                    <div class="w-2 h-2 delay-200 rounded-full bg-brand-gold animate-pulse"></div>
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse delay-400"></div>
+                </div>
+            </div>
+            <h2 class="mb-6 text-4xl font-bold text-gray-900 lg:text-5xl font-league-spartan">
+                Tin tức & <span class="relative text-brand-blue">
+                    kiến thức
+                    <div class="absolute left-0 w-full h-1 rounded-full -bottom-2 bg-gradient-to-r from-brand-gold to-yellow-500"></div>
+                </span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-xl text-gray-600 font-questrial">
+                Cập nhật thông tin mới nhất về thuế, pháp luật doanh nghiệp và 
+                hướng dẫn thủ tục hữu ích cho doanh nghiệp.
+            </p>
+        </div>
+
+        <!-- News Grid -->
+        <div class="grid gap-8 mb-16 lg:grid-cols-12">
+            <!-- Featured Article -->
+            <div class="lg:col-span-6">
+                <div class="relative overflow-hidden transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-3xl hover:shadow-xl border-blue-100/50 group">
+                    <!-- Featured Badge -->
+                    <div class="absolute z-20 top-6 left-6">
+                        <div class="px-4 py-2 text-xs font-semibold text-white bg-red-500 rounded-full shadow-lg font-questrial">
+                            <i class="mr-1 fas fa-fire"></i>Nổi bật
+                        </div>
+                    </div>
+                    
+                    <!-- Image -->
+                    <div class="relative h-64 overflow-hidden rounded-t-3xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2426&q=80" 
+                            alt="Thông tư thuế TNDN 2025" 
+                            class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                        
+                        <!-- Reading Time -->
+                        <div class="absolute top-4 right-4">
+                            <div class="px-3 py-1 text-xs font-medium text-gray-700 rounded-full bg-white/90 backdrop-blur-sm font-questrial">
+                                <i class="mr-1 fas fa-clock"></i>5 phút đọc
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <!-- Category & Date -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="px-3 py-1 text-xs font-medium rounded-full bg-brand-blue/10 text-brand-blue font-questrial">
+                                <i class="mr-1 fas fa-balance-scale"></i>Pháp luật
+                            </div>
+                            <div class="text-xs text-gray-500 font-questrial">
+                                <i class="mr-1 fas fa-calendar"></i>15/12/2025
+                            </div>
+                        </div>
+                        
+                        <!-- Title -->
+                        <h3 class="mb-4 text-2xl font-bold text-gray-900 transition-colors font-cal-sans group-hover:text-brand-blue line-clamp-2">
+                            Thông tư mới về thuế TNDN năm 2025: Những thay đổi quan trọng doanh nghiệp cần biết
+                        </h3>
+                        
+                        <!-- Excerpt -->
+                        <p class="mb-6 leading-relaxed text-gray-600 font-questrial line-clamp-3">
+                            Bộ Tài chính vừa ban hành thông tư hướng dẫn chi tiết về thuế thu nhập doanh nghiệp 
+                            có hiệu lực từ 1/1/2025. Các doanh nghiệp cần nắm rõ để tuân thủ quy định mới và tối ưu hóa nghĩa vụ thuế.
+                        </p>
+                        
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full font-questrial">Thuế TNDN</span>
+                            <span class="px-3 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full font-questrial">Thông tư mới</span>
+                            <span class="px-3 py-1 text-xs font-medium text-gray-600 bg-gray-100 rounded-full font-questrial">2025</span>
+                        </div>
+                        
+                        <!-- Read More & Stats -->
+                        <div class="flex items-center justify-between">
+                            <button class="flex items-center font-semibold transition-colors text-brand-blue hover:text-blue-600 font-questrial group/btn">
+                                Đọc tiếp
+                                <i class="ml-2 transition-transform fas fa-arrow-right group-hover/btn:translate-x-1"></i>
+                            </button>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <div class="flex items-center">
+                                    <i class="mr-1 fas fa-eye"></i>1,247
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="mr-1 fas fa-heart"></i>89
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="mr-1 fas fa-share"></i>24
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Side Articles -->
+            <div class="space-y-2 lg:col-span-6">
+
+            <div class="grid gap-5 lg:grid-cols-2">
+                <!-- Article 2 -->
+                <div class="overflow-hidden transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-2xl hover:shadow-xl border-green-100/50 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2787&q=80" 
+                            alt="Thành lập công ty TNHH" 
+                            class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="px-2 py-1 text-xs font-medium text-green-600 rounded-full bg-green-500/10 font-questrial">
+                                <i class="mr-1 fas fa-building"></i>Thành lập DN
+                            </div>
+                            <span class="text-xs text-gray-500 font-questrial">08/12/2025</span>
+                        </div>
+                        <h4 class="mb-3 font-bold text-gray-900 transition-colors font-questrial group-hover:text-green-600 line-clamp-2">
+                            5 bước thành lập công ty TNHH nhanh nhất 2025
+                        </h4>
+                        <p class="mb-4 text-sm text-gray-600 font-questrial line-clamp-2">
+                            Quy trình đơn giản hóa giúp bạn thành lập công ty chỉ trong 24h...
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="mr-1 fas fa-clock"></i>4 phút đọc</span>
+                            <span><i class="mr-1 fas fa-eye"></i>1,156</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 3 -->
+                <div class="overflow-hidden transition-all duration-300 border shadow-lg bg-white/90 backdrop-blur-sm rounded-2xl hover:shadow-xl border-purple-100/50 group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2426&q=80" 
+                            alt="Tối ưu hóa thuế doanh nghiệp" 
+                            class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="px-2 py-1 text-xs font-medium text-purple-600 rounded-full bg-purple-500/10 font-questrial">
+                                <i class="mr-1 fas fa-lightbulb"></i>Tư vấn
+                            </div>
+                            <span class="text-xs text-gray-500 font-questrial">05/12/2025</span>
+                        </div>
+                        <h4 class="mb-3 font-bold text-gray-900 transition-colors font-questrial group-hover:text-purple-600 line-clamp-2">
+                            Cách tối ưu hóa thuế cho doanh nghiệp nhỏ
+                        </h4>
+                        <p class="mb-4 text-sm text-gray-600 font-questrial line-clamp-2">
+                            Những mẹo hữu ích giúp doanh nghiệp tiết kiệm chi phí thuế hợp pháp...
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="mr-1 fas fa-clock"></i>6 phút đọc</span>
+                            <span><i class="mr-1 fas fa-eye"></i>743</span>
+                        </div>
+                    </div>
+                </div>
+            </div>    
+                <!-- More Articles Button -->
+                <div class="p-6 text-center text-white shadow-lg bg-gradient-to-r from-brand-blue to-blue-600 rounded-2xl">
+                    <i class="mb-3 text-3xl fas fa-newspaper opacity-80"></i>
+                    <h4 class="mb-2 font-bold font-cal-sans">Xem thêm bài viết</h4>
+                    <p class="mb-4 text-sm text-blue-100 font-questrial">Khám phá thêm nhiều kiến thức hữu ích</p>
+                    <button class="px-6 py-2 text-sm font-semibold transition-colors bg-white rounded-full text-brand-blue font-questrial hover:bg-gray-100">
+                        <i class="mr-2 fas fa-arrow-right"></i>Xem tất cả
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Newsletter Signup -->
+        <div class="text-center">
+            <div class="relative p-8 overflow-hidden text-white shadow-2xl bg-gradient-to-r from-brand-blue to-blue-600 rounded-3xl">
+                <!-- Background Pattern -->
+                <div class="absolute top-0 right-0 w-32 h-32 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 rounded-full bg-brand-gold/20 blur-xl"></div>
+                
+                <div class="relative z-10">
+                    <h3 class="flex items-center justify-center mb-4 text-3xl font-bold font-cal-sans">
+                        Đăng ký nhận tin
+                        <i class="ml-3 text-2xl fas fa-envelope text-brand-gold"></i>
+                    </h3>
+                    <p class="max-w-2xl mx-auto mb-8 text-lg text-blue-100 font-questrial">
+                        Nhận thông tin mới nhất về thuế, pháp luật và các ưu đãi đặc biệt qua email
+                    </p>
+                    <div class="flex flex-col justify-center max-w-lg gap-4 mx-auto sm:flex-row">
+                        <input type="email" placeholder="Nhập email của bạn" class="flex-1 px-6 py-3 text-gray-900 rounded-full font-questrial focus:outline-none focus:ring-2 focus:ring-brand-gold">
+                        <button class="px-8 py-3 font-semibold text-white transition-all duration-300 transform rounded-full shadow-lg bg-brand-gold hover:bg-yellow-500 font-questrial hover:scale-105">
+                            <i class="mr-2 fas fa-paper-plane"></i>Đăng ký
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative overflow-hidden text-white bg-gray-900">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0">
+        <!-- Main Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-brand-blue/20 to-gray-900"></div>
+        
+        <!-- Geometric Shapes -->
+        <div class="absolute top-0 left-0 rounded-full w-96 h-96 bg-brand-blue/10 blur-3xl"></div>
+        <div class="absolute w-64 h-64 rounded-full top-20 right-20 bg-brand-gold/8 blur-2xl"></div>
+        <div class="absolute bottom-0 rounded-full left-1/3 w-80 h-80 bg-brand-blue/8 blur-3xl"></div>
+        <div class="absolute right-0 rounded-full bottom-20 w-72 h-72 bg-brand-gold/6 blur-2xl"></div>
+        
+        <!-- Floating Icons Pattern -->
+        <div class="absolute text-6xl top-32 left-1/4 text-brand-blue/5 animate-pulse">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="absolute text-5xl delay-1000 top-1/2 right-1/5 text-brand-gold/5 animate-pulse">
+            <i class="fas fa-building"></i>
+        </div>
+        <div class="absolute text-4xl delay-500 bottom-1/3 left-1/6 text-brand-blue/5 animate-pulse">
+            <i class="fas fa-calculator"></i>
+        </div>
+        <div class="absolute delay-700 bottom-40 right-1/3 text-brand-gold/5 text-7xl animate-pulse">
+            <i class="fas fa-handshake"></i>
+        </div>
+        <div class="absolute text-5xl delay-300 top-1/4 left-1/2 text-brand-blue/5 animate-pulse">
+            <i class="fas fa-shield-check"></i>
+        </div>
+        
+        <!-- Dotted Grid Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="grid h-full gap-8 p-8 grid-cols-20">
+                <div class="w-1 h-1 rounded-full bg-brand-blue"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-gold"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-blue"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-gold"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-blue"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-gold"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-blue"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-gold"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-blue"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+                <div class="w-1 h-1 rounded-full bg-brand-gold"></div>
+                <div class="w-1 h-1 bg-transparent"></div>
+            </div>
+        </div>
+        
+        <!-- Diagonal Lines -->
+        <div class="absolute inset-0 overflow-hidden opacity-5">
+            <div class="absolute top-0 left-0 w-full h-px origin-left transform scale-150 bg-gradient-to-r from-transparent via-brand-blue to-transparent -rotate-12"></div>
+            <div class="absolute left-0 w-full h-px origin-left transform scale-150 top-32 bg-gradient-to-r from-transparent via-brand-gold to-transparent -rotate-12"></div>
+            <div class="absolute left-0 w-full h-px origin-left transform scale-150 top-64 bg-gradient-to-r from-transparent via-brand-blue to-transparent -rotate-12"></div>
+            <div class="absolute left-0 w-full h-px origin-left transform scale-150 top-96 bg-gradient-to-r from-transparent via-brand-gold to-transparent -rotate-12"></div>
+            <div class="absolute left-0 w-full h-px origin-left transform scale-150 bottom-32 bg-gradient-to-r from-transparent via-brand-blue to-transparent -rotate-12"></div>
+        </div>
+        
+        <!-- Mesh Grid Overlay -->
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#004B88" stroke-width="0.5"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <!-- Subtle Wave Pattern -->
+        <div class="absolute bottom-0 left-0 w-full h-32 overflow-hidden">
+            <svg class="absolute bottom-0 left-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,60 C200,20 400,100 600,60 C800,20 1000,100 1200,60 L1200,120 L0,120 Z" fill="url(#waveGradient)" opacity="0.1"/>
+                <defs>
+                    <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#004B88"/>
+                        <stop offset="50%" stop-color="#C48429"/>
+                        <stop offset="100%" stop-color="#004B88"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+    <div class="container relative z-10 px-6 mx-auto">
+        <!-- Main Footer Content -->
+        <div class="pt-16 pb-8">
+            <div class="grid gap-8 mb-12 lg:grid-cols-4">
+                <!-- Company Info -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center mb-6">
+                        <div class="flex items-center justify-center mr-4 shadow-lg w-14 h-14 bg-brand-gold rounded-2xl">
+                            <i class="text-2xl text-white fas fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold font-cal-sans">AccounTech</h3>
+                            <p class="text-sm text-blue-200 font-questrial">Kế toán & Thành lập DN</p>
+                        </div>
+                    </div>
+                    <p class="mb-6 leading-relaxed text-blue-100 font-questrial">
+                        Đối tác đáng tin cậy cho hơn 15,000+ doanh nghiệp trên toàn quốc. 
+                        Chuyên cung cấp dịch vụ kế toán và thành lập doanh nghiệp chuyên nghiệp.
+                    </p>
+                    
+                    <!-- Company Details -->
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center text-blue-200">
+                            <i class="w-4 mr-2 fas fa-id-card text-brand-gold"></i>
+                            <span class="font-questrial">MST: 0123456789</span>
+                        </div>
+                        <div class="flex items-center text-blue-200">
+                            <i class="w-4 mr-2 fas fa-certificate text-brand-gold"></i>
+                            <span class="font-questrial">GP: 001/BTC-QLKD</span>
+                        </div>
+                        <div class="flex items-center text-blue-200">
+                            <i class="w-4 mr-2 fas fa-calendar text-brand-gold"></i>
+                            <span class="font-questrial">Thành lập: 2014</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="flex items-center mb-6 text-xl font-bold font-cal-sans">
+                        <i class="mr-2 fas fa-briefcase text-brand-gold"></i>
+                        Dịch vụ
+                    </h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="flex items-center text-blue-100 transition-colors hover:text-white font-questrial group">
+                            <i class="mr-2 text-xs transition-transform fas fa-chevron-right text-brand-gold group-hover:translate-x-1"></i>
+                            Thành lập công ty TNHH
+                        </a></li>
+                        <li><a href="#" class="flex items-center text-blue-100 transition-colors hover:text-white font-questrial group">
+                            <i class="mr-2 text-xs transition-transform fas fa-chevron-right text-brand-gold group-hover:translate-x-1"></i>
+                            Thành lập công ty cổ phần
+                        </a></li>
+                        <li><a href="#" class="flex items-center text-blue-100 transition-colors hover:text-white font-questrial group">
+                            <i class="mr-2 text-xs transition-transform fas fa-chevron-right text-brand-gold group-hover:translate-x-1"></i>
+                            Kế toán trọn gói
+                        </a></li>
+                        <li><a href="#" class="flex items-center text-blue-100 transition-colors hover:text-white font-questrial group">
+                            <i class="mr-2 text-xs transition-transform fas fa-chevron-right text-brand-gold group-hover:translate-x-1"></i>
+                            Quyết toán thuế
+                        </a></li>
+                        <li><a href="#" class="flex items-center text-blue-100 transition-colors hover:text-white font-questrial group">
+                            <i class="mr-2 text-xs transition-transform fas fa-chevron-right text-brand-gold group-hover:translate-x-1"></i>
+                            Báo cáo tài chính
+                        </a></li>
+                        <li><a href="#" class="flex items-center text-blue-100 transition-colors hover:text-white font-questrial group">
+                            <i class="mr-2 text-xs transition-transform fas fa-chevron-right text-brand-gold group-hover:translate-x-1"></i>
+                            Tư vấn thuế
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="flex items-center mb-6 text-xl font-bold font-cal-sans">
+                        <i class="mr-2 fas fa-phone text-brand-gold"></i>
+                        Liên hệ
+                    </h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="flex-shrink-0 mt-1 mr-3 fas fa-map-marker-alt text-brand-gold"></i>
+                            <div>
+                                <div class="mb-1 font-semibold text-white font-questrial">Trụ sở chính</div>
+                                <div class="text-sm text-blue-100 font-questrial">
+                                    123 Nguyễn Văn Cừ, P.Nguyễn Cư Trinh<br>
+                                    Q.1, TP.Hồ Chí Minh
+                                </div>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="flex-shrink-0 mr-3 fas fa-phone text-brand-gold"></i>
+                            <div>
+                                <div class="font-semibold text-white font-questrial">Hotline</div>
+                                <a href="tel:0123456789" class="text-blue-100 transition-colors hover:text-brand-gold font-questrial">0123.456.789</a>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="flex-shrink-0 mr-3 fas fa-envelope text-brand-gold"></i>
+                            <div>
+                                <div class="font-semibold text-white font-questrial">Email</div>
+                                <a href="mailto:contact@accountech.vn" class="text-blue-100 transition-colors hover:text-brand-gold font-questrial">contact@accountech.vn</a>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="flex-shrink-0 mr-3 fas fa-clock text-brand-gold"></i>
+                            <div>
+                                <div class="font-semibold text-white font-questrial">Giờ làm việc</div>
+                                <div class="text-sm text-blue-100 font-questrial">8:00 - 18:00 (T2-T7)</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links & Social -->
+                <div>
+                    <h4 class="flex items-center mb-6 text-xl font-bold font-cal-sans">
+                        <i class="mr-2 fas fa-link text-brand-gold"></i>
+                        Liên kết
+                    </h4>
+                    
+                    <!-- Quick Links -->
+                    <div class="mb-8">
+                        <h5 class="mb-3 font-semibold text-white font-questrial">Liên kết hữu ích</h5>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="flex items-center text-sm text-blue-100 transition-colors hover:text-white font-questrial group">
+                                <i class="mr-2 text-xs transition-transform fas fa-external-link-alt text-brand-gold group-hover:scale-110"></i>
+                                Cổng thông tin đăng ký KD
+                            </a></li>
+                            <li><a href="#" class="flex items-center text-sm text-blue-100 transition-colors hover:text-white font-questrial group">
+                                <i class="mr-2 text-xs transition-transform fas fa-external-link-alt text-brand-gold group-hover:scale-110"></i>
+                                Tổng cục Thuế
+                            </a></li>
+                            <li><a href="#" class="flex items-center text-sm text-blue-100 transition-colors hover:text-white font-questrial group">
+                                <i class="mr-2 text-xs transition-transform fas fa-external-link-alt text-brand-gold group-hover:scale-110"></i>
+                                Bộ Tài chính
+                            </a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div>
+                        <h5 class="mb-4 font-semibold text-white font-questrial">Theo dõi chúng tôi</h5>
+                        <div class="flex space-x-3">
+                            <a href="#" class="flex items-center justify-center w-10 h-10 transition-colors bg-blue-600 rounded-lg hover:bg-blue-500 group">
+                                <i class="text-white transition-transform fab fa-facebook-f group-hover:scale-110"></i>
+                            </a>
+                            <a href="#" class="flex items-center justify-center w-10 h-10 transition-colors bg-blue-400 rounded-lg hover:bg-blue-300 group">
+                                <i class="text-white transition-transform fab fa-zalo group-hover:scale-110"></i>
+                            </a>
+                            <a href="#" class="flex items-center justify-center w-10 h-10 transition-colors bg-blue-700 rounded-lg hover:bg-blue-600 group">
+                                <i class="text-white transition-transform fab fa-linkedin-in group-hover:scale-110"></i>
+                            </a>
+                            <a href="#" class="flex items-center justify-center w-10 h-10 transition-colors bg-red-600 rounded-lg hover:bg-red-500 group">
+                                <i class="text-white transition-transform fab fa-youtube group-hover:scale-110"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="py-6 ">
+            <div class="flex flex-col items-center justify-between md:flex-row">
+                <div class="mb-4 text-sm text-blue-200 font-questrial md:mb-0">
+                    © 2025 AccounTech. Tất cả quyền được bảo lưu.
+                </div>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-blue-200 transition-colors hover:text-white font-questrial">Chính sách bảo mật</a>
+                    <a href="#" class="text-blue-200 transition-colors hover:text-white font-questrial">Điều khoản sử dụng</a>
+                    <a href="#" class="text-blue-200 transition-colors hover:text-white font-questrial">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button onclick="scrollToTop()" class="fixed z-50 flex items-center justify-center w-12 h-12 transition-all duration-300 transform rounded-full shadow-lg bottom-8 right-8 bg-brand-gold hover:bg-yellow-500 hover:scale-110" id="backToTop">
+        <i class="text-white fas fa-arrow-up"></i>
+    </button>
+</footer>
+
+<script>
+    /* Back to top functionality */
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    /* Show/hide back to top button */
+    window.addEventListener('scroll', function() {
+        const backToTop = document.getElementById('backToTop');
+        if (window.scrollY > 300) {
+            backToTop.classList.remove('opacity-0', 'invisible');
+            backToTop.classList.add('opacity-100', 'visible');
+        } else {
+            backToTop.classList.add('opacity-0', 'invisible');
+            backToTop.classList.remove('opacity-100', 'visible');
+        }
+    });
+
+</script>
+    <script>
+        /* Toggle mobile menu */
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        /* Enhanced header scroll effect */
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('bg-white/98', 'shadow-xl');
+                header.classList.remove('bg-white/95');
+            } else {
+                header.classList.add('bg-white/95');
+                header.classList.remove('bg-white/98', 'shadow-xl');
+            }
+        });
+
+        /* Smooth reveal animations */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        /* Initialize on DOM load */
+        document.addEventListener('DOMContentLoaded', function() {
+            /* Add reveal animation to elements */
+            const revealElements = document.querySelectorAll('.space-y-8 > *');
+            revealElements.forEach((element, index) => {
+                element.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+                setTimeout(() => {
+                    observer.observe(element);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

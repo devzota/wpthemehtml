@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricot - Trái cây tươi ngon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alata&family=Cal+Sans&family=League+Spartan:wght@100..900&family=Lexend:wght@100..900&family=Questrial&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        /* Brand colors - Green theme for Pricot */
+                        'brand-primary': '#16a34a',      /* Green-600 */
+                        'brand-secondary': '#22c55e',    /* Green-500 */
+                        'brand-accent': '#4ade80',       /* Green-400 */
+                        'brand-light': '#dcfce7',        /* Green-100 */
+                        'brand-dark': '#15803d',         /* Green-700 */
+                        'brand-darker': '#166534',       /* Green-800 */
+                    },
+                    fontFamily: {
+                        alata: ["Alata", "sans-serif"],
+                        "cal-sans": ["Cal Sans", "sans-serif"],
+                        "league-spartan": ["League Spartan", "sans-serif"],
+                        lexend: ["Lexend", "sans-serif"],
+                        questrial: ["Questrial", "sans-serif"],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="font-lexend">
+    <!-- Header Section -->
+    <header class="sticky top-0 z-50 shadow-lg bg-white/95 backdrop-blur-md">
+        <div class="container px-4 py-4 mx-auto">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="flex items-center justify-center w-12 h-12 shadow-lg bg-gradient-to-br from-brand-primary to-brand-secondary rounded-2xl">
+                        <i class="text-xl text-white fas fa-apple-alt"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-brand-dark font-cal-sans">Pricot</h1>
+                        <p class="text-sm text-gray-600 font-questrial">Trái cây tươi ngon</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu - Desktop -->
+                <nav class="items-center hidden space-x-1 lg:flex">
+                    <!-- Home -->
+                    <a href="#" class="flex items-center px-4 py-3 space-x-2 font-medium text-gray-700 transition-all duration-300 group rounded-2xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-sm transition-transform fas fa-home group-hover:scale-110"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    
+                    <!-- About -->
+                    <a href="#" class="flex items-center px-4 py-3 space-x-2 font-medium text-gray-700 transition-all duration-300 rounded-full group hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-sm transition-transform fas fa-info-circle group-hover:scale-110"></i>
+                        <span>Giới thiệu</span>
+                    </a>
+                    
+                    <!-- Products with Submenu -->
+                    <div class="relative group">
+                        <button class="flex items-center px-4 py-3 space-x-2 font-medium text-gray-700 transition-all duration-300 rounded-2xl hover:text-brand-primary hover:bg-brand-light">
+                            <i class="text-sm transition-transform fas fa-apple-alt group-hover:scale-110"></i>
+                            <span>Sản phẩm</span>
+                            <i class="text-xs transition-transform fas fa-chevron-down group-hover:rotate-180"></i>
+                        </button>
+                        
+                        <!-- Submenu -->
+                        <div class="absolute left-0 invisible w-56 mt-2 transition-all duration-300 transform translate-y-2 bg-white border shadow-xl opacity-0 top-full rounded-2xl border-brand-light/50 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0">
+                            <div class="p-2">
+                                <a href="#" class="flex items-center px-4 py-3 space-x-3 text-gray-700 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                    <i class="w-4 text-red-500 fas fa-apple-alt"></i>
+                                    <span>Trái cây nhập khẩu</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-3 space-x-3 text-gray-700 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                    <i class="w-4 text-green-500 fas fa-seedling"></i>
+                                    <span>Trái cây organic</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-3 space-x-3 text-gray-700 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                    <i class="w-4 text-yellow-500 fas fa-gift"></i>
+                                    <span>Hộp quà trái cây</span>
+                                </a>
+                                <a href="#" class="flex items-center px-4 py-3 space-x-3 text-gray-700 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                    <i class="w-4 text-orange-500 fas fa-star"></i>
+                                    <span>Trái cây cao cấp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- News -->
+                    <a href="#" class="flex items-center px-4 py-3 space-x-2 font-medium text-gray-700 transition-all duration-300 group rounded-2xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-sm transition-transform fas fa-newspaper group-hover:scale-110"></i>
+                        <span>Tin tức</span>
+                    </a>
+                    
+                    <!-- Contact -->
+                    <a href="#" class="flex items-center px-4 py-3 space-x-2 font-medium text-gray-700 transition-all duration-300 group rounded-2xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-sm transition-transform fas fa-phone group-hover:scale-110"></i>
+                        <span>Liên hệ</span>
+                    </a>
+                </nav>
+
+                <!-- Search & Cart Section -->
+                <div class="flex items-center space-x-4">
+                    <!-- Search Bar -->
+                    <div class="items-center hidden px-5 py-3 transition-all duration-300 rounded-full md:flex bg-brand-light/30 hover:bg-brand-light/50">
+                        <i class="mr-3 fas fa-search text-brand-primary"></i>
+                        <input 
+                            type="text" 
+                            placeholder="Tìm kiếm..." 
+                            class="w-40 text-gray-700 placeholder-gray-500 bg-transparent outline-none font-questrial"
+                        >
+                    </div>
+
+                    <!-- Cart Icon -->
+                    <div class="relative group">
+                        <button class="p-3 text-white transition-all duration-300 transform rounded-full shadow-lg bg-gradient-to-br from-brand-primary to-brand-secondary hover:from-brand-dark hover:to-brand-primary hover:scale-105 hover:shadow-xl">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                            </svg>
+                        </button>
+                        <span class="absolute flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full shadow-md -top-2 -right-2">
+                            3
+                        </span>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button class="p-2 text-gray-700 transition-colors lg:hidden hover:text-brand-primary rounded-xl hover:bg-brand-light" id="mobile-menu-btn">
+                        <i class="text-xl fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Hero/Banner Section -->
+    <section class="relative flex items-center min-h-screen overflow-hidden bg-gradient-to-br from-brand-light to-white">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute w-32 h-32 rounded-full top-10 left-10 bg-brand-accent"></div>
+            <div class="absolute w-24 h-24 rounded-full top-40 right-20 bg-brand-secondary"></div>
+            <div class="absolute w-16 h-16 rounded-full bottom-20 left-1/4 bg-brand-primary"></div>
+            <div class="absolute w-20 h-20 rounded-full bottom-40 right-1/3 bg-brand-accent"></div>
+        </div>
+
+        <div class="container relative z-10 px-4 mx-auto">
+            <div class="grid items-center gap-12 lg:grid-cols-2">
+                <!-- Content Side -->
+                <div class="text-center lg:text-left">
+                    <h2 class="mb-6 text-5xl font-bold leading-tight lg:text-6xl text-brand-darker font-cal-sans">
+                        Trái Cây 
+                        <span class="text-brand-primary">Tươi Ngon</span>
+                        <br>
+                        Mỗi Ngày
+                    </h2>
+                    
+                    <p class="mb-8 text-xl leading-relaxed text-gray-600 font-questrial">
+                        Khám phá bộ sưu tập trái cây tươi ngon, được chọn lọc kỹ càng từ những vườn cây chất lượng cao. 
+                        Đảm bảo dinh dưỡng và hương vị tuyệt vời cho gia đình bạn.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col justify-center gap-4 mb-12 sm:flex-row lg:justify-start">
+                        <button class="px-8 py-4 text-lg font-semibold text-white transition-all duration-300 transform rounded-full shadow-lg bg-gradient-to-r from-brand-primary to-brand-secondary hover:from-brand-dark hover:to-brand-primary rounded-2xl hover:scale-105 hover:shadow-xl font-lexend">
+                            <i class="mr-2 fas fa-shopping-bag"></i>
+                            Mua Ngay
+                        </button>
+                        <button class="px-8 py-4 text-lg font-semibold transition-all duration-300 transform border-2 rounded-full border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white rounded-2xl hover:scale-105 font-lexend">
+                            <i class="mr-2 fas fa-play"></i>
+                            Xem Video
+                        </button>
+                    </div>
+
+                    <!-- Stats - Redesigned -->
+                    <div class="p-6 shadow-lg bg-white/60 backdrop-blur-sm rounded-3xl">
+                        <div class="grid grid-cols-3 divide-x divide-brand-light/50">
+                            <div class="px-4 text-center">
+                                <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-brand-primary to-brand-secondary rounded-2xl">
+                                    <i class="text-lg text-white fas fa-box"></i>
+                                </div>
+                                <div class="mb-1 text-3xl font-bold text-brand-primary font-league-spartan">500+</div>
+                                <div class="text-sm text-gray-600 font-questrial">Sản phẩm</div>
+                            </div>
+                            
+                            <div class="px-4 text-center">
+                                <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-brand-secondary to-brand-accent rounded-2xl">
+                                    <i class="text-lg text-white fas fa-users"></i>
+                                </div>
+                                <div class="mb-1 text-3xl font-bold text-brand-primary font-league-spartan">1000+</div>
+                                <div class="text-sm text-gray-600 font-questrial">Khách hàng</div>
+                            </div>
+                            
+                            <div class="px-4 text-center">
+                                <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-2xl">
+                                    <i class="text-lg text-white fas fa-star"></i>
+                                </div>
+                                <div class="mb-1 text-3xl font-bold text-brand-primary font-league-spartan">5.0</div>
+                                <div class="text-sm text-gray-600 font-questrial">Đánh giá</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Side -->
+                <div class="relative">
+                    <!-- Main Hero Image -->
+                    <div class="relative z-20">
+                        <div class="p-8 transition-transform duration-500 transform bg-white shadow-2xl rounded-3xl rotate-3 hover:rotate-0">
+                            <img 
+                                src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                alt="Pricots Collection" 
+                                class="object-cover w-full h-96 rounded-2xl"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Floating Elements -->
+                    <div class="absolute z-10 -top-6 -left-6">
+                        <div class="p-4 transition-transform duration-300 transform shadow-lg bg-brand-accent rounded-2xl -rotate-12 hover:rotate-0">
+                            <i class="text-2xl text-white fas fa-leaf"></i>
+                        </div>
+                    </div>
+
+                    <div class="absolute z-10 -bottom-6 -right-6">
+                        <div class="p-4 transition-transform duration-300 transform shadow-lg bg-brand-secondary rounded-2xl rotate-12 hover:rotate-0">
+                            <i class="text-2xl text-white fas fa-heart"></i>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Fruits -->
+                    <div class="absolute z-30 top-1/4 -right-8">
+                        <div class="flex items-center justify-center w-16 h-16 text-2xl bg-orange-400 rounded-full shadow-lg animate-bounce">
+                            🍊
+                        </div>
+                    </div>
+
+                    <div class="absolute z-30 bottom-1/4 -left-8">
+                        <div class="flex items-center justify-center text-xl delay-300 bg-red-400 rounded-full shadow-lg w-14 h-14 animate-bounce">
+                            🍎
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute transform -translate-x-1/2 cursor-pointer bottom-8 left-1/2 animate-bounce" id="scroll-indicator">
+            <div class="flex flex-col items-center transition-colors text-brand-primary hover:text-brand-dark">
+                <span class="mb-2 text-sm font-medium font-questrial">Cuộn xuống</span>
+                <div class="flex items-center justify-center w-8 h-8 border-2 border-current rounded-full">
+                    <i class="text-sm fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 z-40 hidden transition-opacity duration-300 bg-black bg-opacity-50 lg:hidden" id="mobile-menu-overlay">
+        <div class="fixed top-0 right-0 h-full transition-transform duration-300 transform translate-x-full bg-white shadow-xl w-80" id="mobile-menu">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-xl font-bold text-brand-dark font-cal-sans">Menu</h3>
+                    <button class="p-2 text-gray-500 transition-all hover:text-brand-primary rounded-xl hover:bg-brand-light" id="close-mobile-menu">
+                        <i class="text-xl fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <nav class="space-y-2">
+                    <a href="#" class="flex items-center p-4 space-x-3 font-medium text-gray-700 transition-all duration-300 group rounded-xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-lg transition-transform fas fa-home group-hover:scale-110"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    <a href="#" class="flex items-center p-4 space-x-3 font-medium text-gray-700 transition-all duration-300 group rounded-xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-lg transition-transform fas fa-info-circle group-hover:scale-110"></i>
+                        <span>Giới thiệu</span>
+                    </a>
+                    
+                    <!-- Mobile Products with Submenu -->
+                    <div class="space-y-2">
+                        <button class="flex items-center justify-between w-full p-4 font-medium text-gray-700 transition-all duration-300 group rounded-xl hover:text-brand-primary hover:bg-brand-light" id="mobile-products-toggle">
+                            <div class="flex items-center space-x-3">
+                                <i class="text-lg transition-transform fas fa-apple-alt group-hover:scale-110"></i>
+                                <span>Sản phẩm</span>
+                            </div>
+                            <i class="text-sm transition-transform fas fa-chevron-down" id="mobile-products-arrow"></i>
+                        </button>
+                        
+                        <div class="hidden pl-8 space-y-2" id="mobile-products-submenu">
+                            <a href="#" class="flex items-center p-3 space-x-3 text-gray-600 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                <i class="w-4 text-red-500 fas fa-apple-alt"></i>
+                                <span>Trái cây nhập khẩu</span>
+                            </a>
+                            <a href="#" class="flex items-center p-3 space-x-3 text-gray-600 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                <i class="w-4 text-green-500 fas fa-seedling"></i>
+                                <span>Trái cây organic</span>
+                            </a>
+                            <a href="#" class="flex items-center p-3 space-x-3 text-gray-600 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                <i class="w-4 text-yellow-500 fas fa-gift"></i>
+                                <span>Hộp quà trái cây</span>
+                            </a>
+                            <a href="#" class="flex items-center p-3 space-x-3 text-gray-600 transition-all duration-200 rounded-xl hover:text-brand-primary hover:bg-brand-light/50">
+                                <i class="w-4 text-orange-500 fas fa-star"></i>
+                                <span>Trái cây cao cấp</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="flex items-center p-4 space-x-3 font-medium text-gray-700 transition-all duration-300 group rounded-xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-lg transition-transform fas fa-newspaper group-hover:scale-110"></i>
+                        <span>Tin tức</span>
+                    </a>
+                    <a href="#" class="flex items-center p-4 space-x-3 font-medium text-gray-700 transition-all duration-300 group rounded-xl hover:text-brand-primary hover:bg-brand-light">
+                        <i class="text-lg transition-transform fas fa-phone group-hover:scale-110"></i>
+                        <span>Liên hệ</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Features Section -->
+<section class="relative py-20 overflow-hidden bg-white">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute w-40 h-40 rounded-full top-20 left-10 bg-brand-primary"></div>
+        <div class="absolute w-32 h-32 rounded-full bottom-20 right-10 bg-brand-secondary"></div>
+        <div class="absolute w-24 h-24 rounded-full top-1/2 left-1/3 bg-brand-accent"></div>
+    </div>
+
+    <div class="container relative z-10 px-4 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-16 text-center">
+            <h2 class="mb-6 text-4xl font-bold lg:text-5xl text-brand-darker font-cal-sans">
+                Tại Sao Chọn 
+                <span class="text-brand-primary">Pricot</span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-xl leading-relaxed text-gray-600 font-questrial">
+                Chúng tôi cam kết mang đến những sản phẩm trái cây chất lượng cao nhất với quy trình sản xuất nghiêm ngặt và tình yêu với thiên nhiên
+            </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
+            <!-- Feature 1: Premium Taste -->
+            <div class="text-center group">
+                <!-- Icon Container -->
+                <div class="relative mb-8">
+                    <div class="flex items-center justify-center w-24 h-24 mx-auto transition-all duration-500 transform shadow-lg bg-gradient-to-br from-brand-primary to-brand-secondary rounded-3xl group-hover:shadow-2xl group-hover:scale-110">
+                        <i class="text-3xl text-white transition-transform duration-300 fas fa-medal group-hover:rotate-12"></i>
+                    </div>
+                    <!-- Floating Decoration -->
+                    <div class="absolute flex items-center justify-center w-8 h-8 transition-all duration-300 transform scale-0 bg-yellow-400 rounded-full opacity-0 -top-2 -right-2 group-hover:opacity-100 group-hover:scale-100">
+                        <i class="text-sm text-white fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold transition-colors duration-300 text-brand-darker font-cal-sans group-hover:text-brand-primary">
+                        CHUẨN VỊ TINH TẾ
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-600 font-questrial">
+                        Từng trái cây là sự kết hợp hoàn hảo giữa vị ngọt tự nhiên, độ tươi mát và chuẩn vị tinh tế khó quên. Được chọn lọc kỹ càng từ những vườn cây chất lượng cao.
+                    </p>
+                </div>
+
+                <!-- Hover Effect Background -->
+                <div class="absolute inset-0 transition-all duration-500 opacity-0 bg-gradient-to-br from-brand-light/20 to-transparent rounded-3xl group-hover:opacity-100 -z-10"></div>
+            </div>
+
+            <!-- Feature 2: Quality Assurance -->
+            <div class="text-center group">
+                <!-- Icon Container -->
+                <div class="relative mb-8">
+                    <div class="flex items-center justify-center w-24 h-24 mx-auto transition-all duration-500 transform shadow-lg bg-gradient-to-br from-brand-secondary to-brand-accent rounded-3xl group-hover:shadow-2xl group-hover:scale-110">
+                        <i class="text-3xl text-white transition-transform duration-300 fas fa-shield-alt group-hover:rotate-12"></i>
+                    </div>
+                    <!-- Floating Decoration -->
+                    <div class="absolute flex items-center justify-center w-8 h-8 transition-all duration-300 transform scale-0 bg-green-400 rounded-full opacity-0 -top-2 -right-2 group-hover:opacity-100 group-hover:scale-100">
+                        <i class="text-sm text-white fas fa-check"></i>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold transition-colors duration-300 text-brand-darker font-cal-sans group-hover:text-brand-primary">
+                        ĐẢM BẢO CHẤT LƯỢNG
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-600 font-questrial">
+                        Sản phẩm được chọn lọc kỹ lưỡng từ nguyên liệu sạch, quy trình bảo quản hiện đại và kiểm định nghiêm ngặt. Mang đến hương vị thơm ngon và an toàn tuyệt đối.
+                    </p>
+                </div>
+
+                <!-- Hover Effect Background -->
+                <div class="absolute inset-0 transition-all duration-500 opacity-0 bg-gradient-to-br from-brand-light/20 to-transparent rounded-3xl group-hover:opacity-100 -z-10"></div>
+            </div>
+
+            <!-- Feature 3: Natural Products -->
+            <div class="text-center group md:col-span-2 lg:col-span-1">
+                <!-- Icon Container -->
+                <div class="relative mb-8">
+                    <div class="flex items-center justify-center w-24 h-24 mx-auto transition-all duration-500 transform shadow-lg bg-gradient-to-br from-green-500 to-emerald-500 rounded-3xl group-hover:shadow-2xl group-hover:scale-110">
+                        <i class="text-3xl text-white transition-transform duration-300 fas fa-leaf group-hover:rotate-12"></i>
+                    </div>
+                    <!-- Floating Decoration -->
+                    <div class="absolute flex items-center justify-center w-8 h-8 transition-all duration-300 transform scale-0 rounded-full opacity-0 -top-2 -right-2 bg-emerald-400 group-hover:opacity-100 group-hover:scale-100">
+                        <i class="text-sm text-white fas fa-seedling"></i>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold transition-colors duration-300 text-brand-darker font-cal-sans group-hover:text-brand-primary">
+                        HOÀN TOÀN TỰ NHIÊN
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-600 font-questrial">
+                        Các sản phẩm của Pricot hoàn toàn tự nhiên, nói không với phẩm màu và hương liệu nhân tạo. Chỉ có trái cây tươi ngon và quy trình bảo quản tự nhiên.
+                    </p>
+                </div>
+
+                <!-- Hover Effect Background -->
+                <div class="absolute inset-0 transition-all duration-500 opacity-0 bg-gradient-to-br from-brand-light/20 to-transparent rounded-3xl group-hover:opacity-100 -z-10"></div>
+            </div>
+        </div>
+
+        <!-- Bottom CTA -->
+        <div class="mt-16 text-center">
+            <div class="inline-flex items-center px-8 py-4 space-x-4 shadow-lg bg-gradient-to-r from-brand-light to-white rounded-2xl">
+                <div class="flex -space-x-2">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-primary">
+                        <i class="text-sm text-white fas fa-apple-alt"></i>
+                    </div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-secondary">
+                        <i class="text-sm text-white fas fa-heart"></i>
+                    </div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full bg-brand-accent">
+                        <i class="text-sm text-white fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="text-left">
+                    <p class="font-semibold text-brand-darker font-lexend">Hơn 1000+ khách hàng tin tưởng</p>
+                    <p class="text-sm text-gray-600 font-questrial">Chất lượng được kiểm chứng</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="absolute top-1/4 left-8 opacity-20 animate-pulse">
+        <div class="text-6xl">🍎</div>
+    </div>
+    <div class="absolute delay-300 bottom-1/4 right-8 opacity-20 animate-pulse">
+        <div class="text-6xl">🥝</div>
+    </div>
+    <div class="absolute delay-700 top-3/4 left-1/4 opacity-20 animate-pulse">
+        <div class="text-5xl">🍊</div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="relative py-5 overflow-hidden bg-white lg:py-5">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute w-64 h-64 rounded-full top-20 right-10 bg-brand-primary"></div>
+        <div class="absolute w-48 h-48 rounded-full bottom-20 left-10 bg-brand-secondary"></div>
+    </div>
+
+    <div class="container relative z-10 px-4 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-12 text-center lg:mb-16">
+            <h2 class="mb-4 text-3xl font-bold lg:text-5xl text-brand-darker lg:mb-6 font-cal-sans">
+                Sản Phẩm <span class="text-brand-primary">Nổi Bật</span>
+            </h2>
+            <p class="max-w-3xl mx-auto mb-8 text-lg leading-relaxed text-gray-600 lg:text-xl font-questrial">
+                Khám phá bộ sưu tập trái cây tươi ngon được tuyển chọn kỹ càng, mang đến hương vị tuyệt vời và giá trị dinh dưỡng cao
+            </p>
+
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 lg:gap-4">
+                <button class="px-6 py-3 font-medium text-white transition-all duration-300 rounded-full category-filter active bg-brand-primary hover:bg-brand-dark font-lexend" data-category="all">
+                    Tất cả
+                </button>
+                <button class="px-6 py-3 font-medium transition-all duration-300 rounded-full category-filter bg-brand-light text-brand-primary hover:bg-brand-primary hover:text-white font-lexend" data-category="tropical">
+                    Trái cây nhiệt đới
+                </button>
+                <button class="px-6 py-3 font-medium transition-all duration-300 rounded-full category-filter bg-brand-light text-brand-primary hover:bg-brand-primary hover:text-white font-lexend" data-category="imported">
+                    Trái cây nhập khẩu
+                </button>
+                <button class="px-6 py-3 font-medium transition-all duration-300 rounded-full category-filter bg-brand-light text-brand-primary hover:bg-brand-primary hover:text-white font-lexend" data-category="organic">
+                    Organic
+                </button>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-8" id="products-grid">
+
+
+            <!-- Product 2 -->
+            <div class="overflow-hidden transition-all duration-500 transform bg-white shadow-lg product-card group rounded-3xl hover:shadow-2xl hover:-translate-y-2" data-category="imported">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                        alt="Táo Fuji Nhật Bản" 
+                        class="object-cover w-full h-48 transition-transform duration-500 lg:h-56 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-sm font-medium text-white bg-blue-500 rounded-full">Nhập khẩu</span>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <button class="flex items-center justify-center w-10 h-10 text-gray-600 transition-all duration-300 rounded-full bg-white/90 backdrop-blur-sm hover:text-red-500 hover:bg-white">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 text-sm font-medium text-blue-600 bg-blue-100 rounded-full">Nhập khẩu</span>
+                        <div class="flex items-center text-yellow-400">
+                            <i class="text-sm fas fa-star"></i>
+                            <span class="ml-1 text-sm text-gray-600">4.8</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mb-2 text-xl font-bold transition-colors text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        Táo Fuji Nhật Bản
+                    </h3>
+                    
+                    <p class="mb-4 text-sm text-gray-600 font-questrial line-clamp-2">
+                        Táo Fuji Nhật Bản giòn ngọt, thịt trắng mịn, chứa nhiều vitamin và khoáng chất tốt cho sức khỏe.
+                    </p>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl font-bold text-brand-primary font-league-spartan">156.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="overflow-hidden transition-all duration-500 transform bg-white shadow-lg product-card group rounded-3xl hover:shadow-2xl hover:-translate-y-2" data-category="organic">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                        alt="Chuối organic Đà Lạt" 
+                        class="object-cover w-full h-48 transition-transform duration-500 lg:h-56 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-sm font-medium text-white bg-green-500 rounded-full">Organic</span>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <button class="flex items-center justify-center w-10 h-10 text-gray-600 transition-all duration-300 rounded-full bg-white/90 backdrop-blur-sm hover:text-red-500 hover:bg-white">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 text-sm font-medium text-green-600 bg-green-100 rounded-full">Organic</span>
+                        <div class="flex items-center text-yellow-400">
+                            <i class="text-sm fas fa-star"></i>
+                            <span class="ml-1 text-sm text-gray-600">4.7</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mb-2 text-xl font-bold transition-colors text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        Chuối organic Đà Lạt
+                    </h3>
+                    
+                    <p class="mb-4 text-sm text-gray-600 font-questrial line-clamp-2">
+                        Chuối organic Đà Lạt trồng tự nhiên, không sử dụng hóa chất, giàu kali và vitamin B6.
+                    </p>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl font-bold text-brand-primary font-league-spartan">45.000đ</span>
+                            <span class="text-sm text-gray-500 line-through">60.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="overflow-hidden transition-all duration-500 transform bg-white shadow-lg product-card group rounded-3xl hover:shadow-2xl hover:-translate-y-2" data-category="imported">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                        alt="Nho đỏ Chile" 
+                        class="object-cover w-full h-48 transition-transform duration-500 lg:h-56 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-sm font-medium text-white bg-purple-500 rounded-full">Premium</span>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <button class="flex items-center justify-center w-10 h-10 text-gray-600 transition-all duration-300 rounded-full bg-white/90 backdrop-blur-sm hover:text-red-500 hover:bg-white">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 text-sm font-medium text-blue-600 bg-blue-100 rounded-full">Nhập khẩu</span>
+                        <div class="flex items-center text-yellow-400">
+                            <i class="text-sm fas fa-star"></i>
+                            <span class="ml-1 text-sm text-gray-600">4.9</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mb-2 text-xl font-bold transition-colors text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        Nho đỏ Chile
+                    </h3>
+                    
+                    <p class="mb-4 text-sm text-gray-600 font-questrial line-clamp-2">
+                        Nho đỏ Chile ngọt thanh, không hạt, giàu chất chống oxy hóa và vitamin C tự nhiên.
+                    </p>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl font-bold text-brand-primary font-league-spartan">189.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="overflow-hidden transition-all duration-500 transform bg-white shadow-lg product-card group rounded-3xl hover:shadow-2xl hover:-translate-y-2" data-category="organic">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                        alt="Cam sành organic" 
+                        class="object-cover w-full h-48 transition-transform duration-500 lg:h-56 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-sm font-medium text-white bg-green-500 rounded-full">Organic</span>
+                    </div>
+                    <div class="absolute top-4 right-4">
+                        <button class="flex items-center justify-center w-10 h-10 text-gray-600 transition-all duration-300 rounded-full bg-white/90 backdrop-blur-sm hover:text-red-500 hover:bg-white">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-3 py-1 text-sm font-medium text-green-600 bg-green-100 rounded-full">Organic</span>
+                        <div class="flex items-center text-yellow-400">
+                            <i class="text-sm fas fa-star"></i>
+                            <span class="ml-1 text-sm text-gray-600">4.8</span>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mb-2 text-xl font-bold transition-colors text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        Cam sành organic
+                    </h3>
+                    
+                    <p class="mb-4 text-sm text-gray-600 font-questrial line-clamp-2">
+                        Cam sành organic tự nhiên, không thuốc trừ sâu, giàu vitamin C và chất xơ tốt cho tiêu hóa.
+                    </p>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-2xl font-bold text-brand-primary font-league-spartan">68.000đ</span>
+                            <span class="text-sm text-gray-500 line-through">85.000đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="mt-12 text-center lg:mt-16">
+            <button class="px-8 py-4 text-lg font-semibold text-white transition-all duration-300 transform rounded-full shadow-lg bg-gradient-to-r from-brand-primary to-brand-secondary hover:from-brand-dark hover:to-brand-primary rounded-2xl hover:scale-105 hover:shadow-xl font-lexend">
+                <i class="mr-2 fas fa-plus"></i>
+                Xem thêm sản phẩm
+            </button>
+        </div>
+    </div>
+</section>
+<!-- Why Choose Us Section - Based on Pricot Design -->
+<section class="relative py-16 overflow-hidden lg:py-20 bg-gradient-to-br from-orange-50 to-yellow-50">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute w-32 h-32 bg-orange-400 rounded-full top-10 left-10"></div>
+        <div class="absolute w-40 h-40 bg-yellow-400 rounded-full bottom-20 right-10"></div>
+        <div class="absolute w-24 h-24 bg-orange-300 rounded-full top-1/2 left-1/4"></div>
+    </div>
+
+    <!-- Palm Leaves Decoration -->
+    <div class="absolute top-0 left-0 w-64 h-64 opacity-20">
+        <svg viewBox="0 0 200 200" class="w-full h-full text-green-500">
+            <path d="M20 100 Q50 50, 100 80 Q150 50, 180 100 Q150 150, 100 120 Q50 150, 20 100" fill="currentColor"/>
+        </svg>
+    </div>
+    <div class="absolute bottom-0 right-0 w-48 h-48 transform rotate-180 opacity-20">
+        <svg viewBox="0 0 200 200" class="w-full h-full text-green-500">
+            <path d="M20 100 Q50 50, 100 80 Q150 50, 180 100 Q150 150, 100 120 Q50 150, 20 100" fill="currentColor"/>
+        </svg>
+    </div>
+
+    <div class="container relative z-10 px-4 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-12 text-center lg:mb-16">
+            <h2 class="mb-4 text-3xl font-bold lg:text-5xl lg:mb-6 font-cal-sans">
+                <span class="text-orange-500">Vì Sao</span> 
+                <span class="text-red-500">Trái Cây Pricot</span>
+                <br>
+                <span class="text-green-600">Được Tin Dùng?</span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-lg leading-relaxed text-gray-700 lg:text-xl font-questrial">
+                Khám phá những lý do khiến hàng nghìn khách hàng tin tưởng lựa chọn sản phẩm trái cây của chúng tôi
+            </p>
+        </div>
+
+        <!-- Main Content Layout -->
+        <!-- Main Content Layout -->
+<div class="relative">
+    <!-- Main Container with Hexagonal/Circular Layout -->
+    <div class="flex flex-col items-center justify-center space-y-12 lg:flex-row lg:space-y-0 lg:space-x-16">
+        
+        <!-- Left Side Features -->
+        <div class="flex flex-col space-y-4 lg:w-80">
+            <!-- Feature 1 -->
+            <div class="p-4 transition-all duration-300 transform shadow-lg bg-gradient-to-r from-orange-100 to-yellow-100 rounded-2xl hover:shadow-xl hover:-translate-y-1">
+                <div class="flex items-center mb-2 space-x-3">
+                    <div class="flex items-center justify-center w-10 h-10 shadow-md bg-gradient-to-br from-orange-400 to-red-500 rounded-xl">
+                        <i class="flex items-center justify-center w-10 h-10 text-sm text-white fas fa-apple-alt"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-orange-800 font-league-spartan">MƠ SẤU TƯƠI TUYỂN CHỌN - THƠM TỰ NHIÊN, VỊ CHUA THANH MẬT</h4>
+                </div>
+                <p class="text-xs leading-relaxed text-gray-700 font-questrial">Chọn lọc từ những quả sấu mơ chín đều, mọng nước, giữ nguyên hương vị tự nhiên đặc trưng.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="p-4 transition-all duration-300 transform shadow-lg bg-gradient-to-r from-yellow-100 to-orange-100 rounded-2xl hover:shadow-xl hover:-translate-y-1">
+                <div class="flex items-center mb-2 space-x-3">
+                    <div class="flex items-center justify-center w-10 h-10 shadow-md bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl">
+                        <i class="flex items-center justify-center w-10 h-10 text-sm text-white fas fa-heart"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-orange-800 font-league-spartan">NGÂM ĐƯỜNG THỦ CÔNG - CHUẨN VỊ TRUYỀN THỐNG</h4>
+                </div>
+                <p class="text-xs leading-relaxed text-gray-700 font-questrial">Ủ sấu mơ theo công thức truyền thống. Cân chỉnh tỷ lệ sấu, mơ, đường chuẩn, cho vị ngọt thanh dịu nhẹ.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="p-4 transition-all duration-300 transform shadow-lg bg-gradient-to-r from-blue-100 to-green-100 rounded-2xl hover:shadow-xl hover:-translate-y-1">
+                <div class="flex items-center mb-2 space-x-3">
+                    <div class="flex items-center justify-center w-10 h-10 shadow-md bg-gradient-to-br from-blue-400 to-green-500 rounded-xl">
+                        <i class="flex items-center justify-center w-10 h-10 text-sm text-white fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-green-800 font-league-spartan">TẠO ĐIỂM NHẤN MENU - TĂNG DOANH THU TỪ MÓN ĂN</h4>
+                </div>
+                <p class="text-xs leading-relaxed text-gray-700 font-questrial">Sấu Mơ Pricot giúp quán sáng tạo món đồ uống mới lạ, đế thành món best seller.</p>
+            </div>
+        </div>
+
+        <!-- Center Product Image -->
+        <div class="relative z-10 flex-shrink-0">
+            <!-- Main Product Circle -->
+            <div class="relative flex items-center justify-center overflow-hidden rounded-full shadow-2xl w-80 h-80 bg-gradient-to-br from-yellow-200 via-orange-200 to-red-200">
+                <!-- Inner Circle -->
+                <div class="relative flex items-center justify-center w-64 h-64 rounded-full bg-gradient-to-br from-yellow-100 to-orange-100">
+                    <!-- Product Jars -->
+                    <div class="relative">
+                        <!-- Main Jar -->
+                        <div class="relative w-32 h-40">
+                            <!-- Jar Body -->
+                            <div class="relative w-full h-32 shadow-xl bg-gradient-to-b from-amber-300 to-amber-500 rounded-2xl">
+                                <!-- Jar Lid -->
+                                <div class="absolute w-20 h-6 transform -translate-x-1/2 rounded-full shadow-lg -top-2 left-1/2 bg-gradient-to-b from-yellow-600 to-yellow-700"></div>
+                                <!-- Jar Contents -->
+                                <div class="absolute inset-2 top-4 bg-gradient-to-b from-orange-300 to-red-400 rounded-xl opacity-90">
+                                    <!-- Fruit Pieces -->
+                                    <div class="absolute w-3 h-3 bg-red-500 rounded-full shadow-sm top-2 left-2"></div>
+                                    <div class="absolute w-2 h-2 bg-yellow-500 rounded-full shadow-sm top-4 right-3"></div>
+                                    <div class="absolute w-3 h-3 bg-orange-600 rounded-full shadow-sm top-6 left-4"></div>
+                                    <div class="absolute w-2 h-2 bg-red-400 rounded-full shadow-sm top-8 right-2"></div>
+                                    <div class="absolute w-3 h-3 bg-yellow-600 rounded-full shadow-sm top-10 left-3"></div>
+                                    <div class="absolute w-2 h-2 bg-orange-500 rounded-full shadow-sm top-12 right-4"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Secondary Jar -->
+                        <div class="absolute w-20 -right-8 -top-4 h-28">
+                            <div class="relative w-full h-24 shadow-lg bg-gradient-to-b from-amber-300 to-amber-500 rounded-xl">
+                                <div class="absolute h-4 transform -translate-x-1/2 rounded-full shadow-md -top-1 left-1/2 w-14 bg-gradient-to-b from-yellow-600 to-yellow-700"></div>
+                                <div class="absolute rounded-lg inset-1 top-3 bg-gradient-to-b from-orange-300 to-red-400 opacity-90">
+                                    <div class="absolute w-2 h-2 bg-red-500 rounded-full top-1 left-1"></div>
+                                    <div class="absolute top-3 right-2 w-1.5 h-1.5 bg-yellow-500 rounded-full"></div>
+                                    <div class="absolute w-2 h-2 bg-orange-600 rounded-full top-5 left-2"></div>
+                                    <div class="absolute top-7 right-1 w-1.5 h-1.5 bg-red-400 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Decorative Dots -->
+                <div class="absolute w-4 h-4 bg-yellow-400 rounded-full top-8 left-8 opacity-60"></div>
+                <div class="absolute w-3 h-3 bg-orange-400 rounded-full top-16 right-12 opacity-60"></div>
+                <div class="absolute w-5 h-5 bg-red-400 rounded-full bottom-12 left-16 opacity-60"></div>
+                <div class="absolute w-3 h-3 bg-yellow-500 rounded-full bottom-8 right-8 opacity-60"></div>
+            </div>
+        </div>
+
+        <!-- Right Side Features -->
+        <div class="flex flex-col space-y-4 lg:w-80">
+            <!-- Feature 4 -->
+            <div class="p-4 transition-all duration-300 transform shadow-lg bg-gradient-to-l from-red-100 to-pink-100 rounded-2xl hover:shadow-xl hover:-translate-y-1">
+                <div class="flex items-center justify-end mb-2 space-x-3">
+                    <h4 class="text-sm font-bold text-right text-red-800 font-league-spartan">ƯU ĐÃI GIÁ SỈ - ĐỒNG HÀNH CÙNG HỆ THỐNG F&B PHÁT TRIỂN BỀN VỮNG</h4>
+                    <div class="flex items-center justify-center w-10 h-10 shadow-md bg-gradient-to-br from-red-500 to-pink-500 rounded-xl">
+                        <i class="flex items-center justify-center w-10 h-10 text-sm text-white fas fa-tags"></i>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-right text-gray-700 font-questrial">Hỗ trợ giá tốt, chính khẩu khi mua số lượng lớn hoặc hợp tác định kỳ dài hạn.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="p-4 transition-all duration-300 transform shadow-lg bg-gradient-to-l from-green-100 to-teal-100 rounded-2xl hover:shadow-xl hover:-translate-y-1">
+                <div class="flex items-center justify-end mb-2 space-x-3">
+                    <h4 class="text-sm font-bold text-right text-green-800 font-league-spartan">HƯƠNG VỊ ẤN ĐỊNH - PHỤC VỤ ĐẾU TAY KHÔNG PHỤ THUỘC MÙA VỤ</h4>
+                    <div class="flex items-center justify-center w-10 h-10 shadow-md bg-gradient-to-br from-green-500 to-teal-500 rounded-xl">
+                        <i class="flex items-center justify-center w-10 h-10 text-sm text-white fas fa-clock"></i>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-right text-gray-700 font-questrial">Không cần lo theo mùa - bạn luôn có nguyên liệu chuẩn vị, đủ số lượng phục vụ.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="p-4 transition-all duration-300 transform shadow-lg bg-gradient-to-l from-purple-100 to-indigo-100 rounded-2xl hover:shadow-xl hover:-translate-y-1">
+                <div class="flex items-center justify-end mb-2 space-x-3">
+                    <h4 class="text-sm font-bold text-right text-purple-800 font-league-spartan">ĐA DỤNG - PHÙ HỢP NHIỀU CÔNG THỨC PHA CHẾ</h4>
+                    <div class="flex items-center justify-center w-10 h-10 shadow-md bg-gradient-to-br from-purple-500 to-indigo-500 rounded-xl">
+                        <i class="flex items-center justify-center w-10 h-10 text-sm text-white fas fa-cocktail"></i>
+                    </div>
+                </div>
+                <p class="text-xs leading-relaxed text-right text-gray-700 font-questrial">Pha trà trái cây, soda, cocktail, topping cho yogurt, đá xay hay thậm chí dùng trong món tráng miệng.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Decorative Elements -->
+    <div class="absolute w-12 h-12 bg-yellow-400 rounded-full top-4 left-4 opacity-30 animate-bounce"></div>
+    <div class="absolute w-8 h-8 delay-300 bg-orange-400 rounded-full top-12 right-8 opacity-40 animate-bounce"></div>
+    <div class="absolute w-10 h-10 delay-700 bg-red-400 rounded-full bottom-8 left-12 opacity-30 animate-bounce"></div>
+    <div class="absolute w-6 h-6 delay-1000 bg-pink-400 rounded-full bottom-4 right-4 opacity-40 animate-bounce"></div>
+</div>
+
+        <!-- Bottom CTA Section -->
+        <div class="mt-16 lg:mt-20">
+            <div class="p-8 text-center shadow-2xl bg-gradient-to-r from-orange-500 to-red-500 rounded-3xl lg:p-12">
+                <h3 class="mb-4 text-2xl font-bold text-white lg:text-3xl font-cal-sans">
+                    Sẵn Sàng Trải Nghiệm Hương Vị Tuyệt Vời?
+                </h3>
+                <p class="max-w-2xl mx-auto mb-8 text-lg text-white/90 font-questrial">
+                    Hãy để Pricot đồng hành cùng bạn tạo nên những sản phẩm độc đáo và thu hút khách hàng
+                </p>
+                
+                <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <button class="px-8 py-4 text-lg font-bold text-orange-600 transition-all duration-300 transform bg-white shadow-lg hover:bg-orange-50 rounded-2xl hover:scale-105 font-lexend">
+                        <i class="mr-2 fas fa-phone"></i>
+                        Liên Hệ Ngay
+                    </button>
+                    <button class="px-8 py-4 text-lg font-bold text-white transition-all duration-300 transform border-2 border-white hover:bg-white hover:text-orange-600 rounded-2xl hover:scale-105 font-lexend">
+                        <i class="mr-2 fas fa-shopping-cart"></i>
+                        Đặt Hàng Ngay
+                    </button>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="flex flex-wrap items-center justify-center gap-8 pt-8 mt-8 border-t border-white/20">
+                    <div class="flex items-center text-white/90">
+                        <i class="mr-3 text-2xl fas fa-truck"></i>
+                        <span class="font-medium">Giao hàng miễn phí</span>
+                    </div>
+                    <div class="flex items-center text-white/90">
+                        <i class="mr-3 text-2xl fas fa-shield-alt"></i>
+                        <span class="font-medium">Đảm bảo chất lượng</span>
+                    </div>
+                    <div class="flex items-center text-white/90">
+                        <i class="mr-3 text-2xl fas fa-headset"></i>
+                        <span class="font-medium">Hỗ trợ 24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Fruit Elements -->
+    <div class="absolute top-1/4 right-8 opacity-30 animate-float">
+        <div class="text-6xl transform rotate-12">🍊</div>
+    </div>
+    <div class="absolute delay-1000 bottom-1/4 left-8 opacity-30 animate-float">
+        <div class="text-5xl transform -rotate-12">🥝</div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="relative py-16 overflow-hidden lg:py-20 bg-gradient-to-br from-green-50 to-brand-light">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute w-48 h-48 rounded-full top-20 left-10 bg-brand-primary"></div>
+        <div class="absolute w-32 h-32 rounded-full bottom-20 right-10 bg-brand-secondary"></div>
+        <div class="absolute w-24 h-24 rounded-full top-1/2 left-1/3 bg-brand-accent"></div>
+    </div>
+
+    <div class="container relative z-10 px-4 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-12 text-center lg:mb-16">
+            <h2 class="mb-4 text-3xl font-bold lg:text-5xl text-brand-darker lg:mb-6 font-cal-sans">
+                Thư Viện <span class="text-brand-primary">Hình Ảnh</span> & Video
+            </h2>
+            <p class="max-w-3xl mx-auto text-lg leading-relaxed text-gray-600 lg:text-xl font-questrial">
+                Khám phá bộ sưu tập hình ảnh và video về quy trình sản xuất, sản phẩm chất lượng cao của Pricot
+            </p>
+        </div>
+
+        <!-- Main Gallery Grid -->
+        <div class="grid gap-8 lg:grid-cols-2 lg:gap-12">
+            
+            <!-- Left Column - Image Gallery -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="flex items-center text-2xl font-bold text-brand-darker font-league-spartan">
+                        <i class="mr-3 fas fa-images text-brand-primary"></i>
+                        Hình Ảnh Sản Phẩm
+                    </h3>
+                    <button class="font-medium transition-colors text-brand-primary hover:text-brand-dark font-questrial">
+                        Xem tất cả
+                        <i class="ml-2 fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Featured Image -->
+                <div class="relative overflow-hidden transition-all duration-500 shadow-lg cursor-pointer group rounded-3xl hover:shadow-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                        alt="Pricot Collection" 
+                        class="object-cover w-full h-64 transition-transform duration-500 lg:h-80 group-hover:scale-105"
+                    >
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 transition-opacity duration-300 opacity-0 bg-gradient-to-t from-black/60 via-transparent to-transparent group-hover:opacity-100"></div>
+                    <!-- View Button -->
+                    <div class="absolute inset-0 flex items-center justify-center transition-all duration-300 opacity-0 group-hover:opacity-100">
+                        <button class="px-6 py-3 font-semibold transition-all duration-300 transform rounded-full bg-white/90 backdrop-blur-sm text-brand-primary hover:bg-white hover:scale-105">
+                            <i class="mr-2 fas fa-search-plus"></i>
+                            Xem chi tiết
+                        </button>
+                    </div>
+                    <!-- Image Label -->
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <h4 class="text-lg font-bold text-white transition-opacity duration-300 opacity-0 font-league-spartan group-hover:opacity-100">
+                            Bộ sưu tập trái cây tươi ngon
+                        </h4>
+                    </div>
+                </div>
+
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Image 1 -->
+                    <div class="relative overflow-hidden transition-all duration-300 shadow-md cursor-pointer group rounded-2xl hover:shadow-xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1587132137056-bfbf0166836e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                            alt="Xoài cát Hòa Lộc" 
+                            class="object-cover w-full h-32 transition-transform duration-300 lg:h-40 group-hover:scale-110"
+                        >
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 opacity-0 bg-black/40 group-hover:opacity-100">
+                            <i class="text-xl text-white fas fa-expand-alt"></i>
+                        </div>
+                        <div class="absolute bottom-2 left-2 right-2">
+                            <p class="text-sm font-medium text-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                                Xoài cát Hòa Lộc
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Image 2 -->
+                    <div class="relative overflow-hidden transition-all duration-300 shadow-md cursor-pointer group rounded-2xl hover:shadow-xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                            alt="Táo Fuji Nhật Bản" 
+                            class="object-cover w-full h-32 transition-transform duration-300 lg:h-40 group-hover:scale-110"
+                        >
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 opacity-0 bg-black/40 group-hover:opacity-100">
+                            <i class="text-xl text-white fas fa-expand-alt"></i>
+                        </div>
+                        <div class="absolute bottom-2 left-2 right-2">
+                            <p class="text-sm font-medium text-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                                Táo Fuji Nhật Bản
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Image 3 -->
+                    <div class="relative overflow-hidden transition-all duration-300 shadow-md cursor-pointer group rounded-2xl hover:shadow-xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                            alt="Chuối organic" 
+                            class="object-cover w-full h-32 transition-transform duration-300 lg:h-40 group-hover:scale-110"
+                        >
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 opacity-0 bg-black/40 group-hover:opacity-100">
+                            <i class="text-xl text-white fas fa-expand-alt"></i>
+                        </div>
+                        <div class="absolute bottom-2 left-2 right-2">
+                            <p class="text-sm font-medium text-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                                Chuối organic Đà Lạt
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Image 4 -->
+                    <div class="relative overflow-hidden transition-all duration-300 shadow-md cursor-pointer group rounded-2xl hover:shadow-xl">
+                        <img 
+                            src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                            alt="Nho đỏ Chile" 
+                            class="object-cover w-full h-32 transition-transform duration-300 lg:h-40 group-hover:scale-110"
+                        >
+                        <div class="absolute inset-0 flex items-center justify-center transition-opacity duration-300 opacity-0 bg-black/40 group-hover:opacity-100">
+                            <i class="text-xl text-white fas fa-expand-alt"></i>
+                        </div>
+                        <div class="absolute bottom-2 left-2 right-2">
+                            <p class="text-sm font-medium text-white transition-opacity duration-300 opacity-0 group-hover:opacity-100">
+                                Nho đỏ Chile
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View More Images Button -->
+                <div class="mt-6 text-center">
+                    <button class="px-8 py-3 font-semibold text-white transition-all duration-300 transform shadow-lg bg-gradient-to-r from-brand-primary to-brand-secondary hover:from-brand-dark hover:to-brand-primary rounded-2xl hover:scale-105 hover:shadow-xl font-lexend">
+                        <i class="mr-2 fas fa-images"></i>
+                        Xem thêm hình ảnh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column - Video Gallery -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="flex items-center text-2xl font-bold text-brand-darker font-league-spartan">
+                        <i class="mr-3 fas fa-video text-brand-primary"></i>
+                        Video Giới Thiệu
+                    </h3>
+                    <button class="font-medium transition-colors text-brand-primary hover:text-brand-dark font-questrial">
+                        Xem tất cả
+                        <i class="ml-2 fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Featured Video -->
+                <div class="relative overflow-hidden transition-all duration-500 shadow-lg cursor-pointer group rounded-3xl hover:shadow-2xl">
+                    <div class="relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                            alt="Video giới thiệu quy trình" 
+                            class="object-cover w-full h-64 transition-transform duration-500 lg:h-80 group-hover:scale-105"
+                        >
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="flex items-center justify-center w-20 h-20 transition-all duration-300 rounded-full shadow-xl bg-white/90 backdrop-blur-sm group-hover:scale-110">
+                                <i class="ml-1 text-2xl fas fa-play text-brand-primary"></i>
+                            </div>
+                        </div>
+                        <!-- Gradient Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        <!-- Video Info -->
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h4 class="mb-2 text-lg font-bold text-white font-league-spartan">
+                                Quy trình sản xuất trái cây Pricot
+                            </h4>
+                            <div class="flex items-center text-sm text-white/80">
+                                <i class="mr-2 fas fa-clock"></i>
+                                <span>3:45</span>
+                                <i class="ml-4 mr-2 fas fa-eye"></i>
+                                <span>12.5K lượt xem</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video List -->
+                <div class="space-y-3">
+                    <!-- Video Item 1 -->
+                    <div class="flex p-3 space-x-4 transition-all duration-300 bg-white shadow-md cursor-pointer rounded-2xl hover:shadow-lg group">
+                        <div class="relative flex-shrink-0 w-24 h-16 overflow-hidden lg:w-32 lg:h-20 rounded-xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                                alt="Video thu hoạch" 
+                                class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                            >
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/90">
+                                    <i class="fas fa-play text-brand-primary text-sm ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-sm font-bold text-gray-800 transition-colors lg:text-base font-league-spartan group-hover:text-brand-primary">
+                                Quy trình thu hoạch và bảo quản
+                            </h5>
+                            <p class="mt-1 text-xs text-gray-600 lg:text-sm font-questrial">
+                                Khám phá cách chúng tôi thu hoạch và bảo quản trái cây tươi ngon
+                            </p>
+                            <div class="flex items-center mt-2 text-xs text-gray-500">
+                                <i class="mr-1 fas fa-clock"></i>
+                                <span>2:30</span>
+                                <i class="ml-3 mr-1 fas fa-eye"></i>
+                                <span>8.2K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Item 2 -->
+                    <div class="flex p-3 space-x-4 transition-all duration-300 bg-white shadow-md cursor-pointer rounded-2xl hover:shadow-lg group">
+                        <div class="relative flex-shrink-0 w-24 h-16 overflow-hidden lg:w-32 lg:h-20 rounded-xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                                alt="Video đóng gói" 
+                                class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                            >
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/90">
+                                    <i class="fas fa-play text-brand-primary text-sm ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-sm font-bold text-gray-800 transition-colors lg:text-base font-league-spartan group-hover:text-brand-primary">
+                                Công nghệ đóng gói hiện đại
+                            </h5>
+                            <p class="mt-1 text-xs text-gray-600 lg:text-sm font-questrial">
+                                Hệ thống đóng gói tự động đảm bảo chất lượng sản phẩm
+                            </p>
+                            <div class="flex items-center mt-2 text-xs text-gray-500">
+                                <i class="mr-1 fas fa-clock"></i>
+                                <span>1:45</span>
+                                <i class="ml-3 mr-1 fas fa-eye"></i>
+                                <span>6.8K</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Item 3 -->
+                    <div class="flex p-3 space-x-4 transition-all duration-300 bg-white shadow-md cursor-pointer rounded-2xl hover:shadow-lg group">
+                        <div class="relative flex-shrink-0 w-24 h-16 overflow-hidden lg:w-32 lg:h-20 rounded-xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" 
+                                alt="Video vận chuyển" 
+                                class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                            >
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="flex items-center justify-center w-8 h-8 rounded-full bg-white/90">
+                                    <i class="fas fa-play text-brand-primary text-sm ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h5 class="text-sm font-bold text-gray-800 transition-colors lg:text-base font-league-spartan group-hover:text-brand-primary">
+                                Hệ thống vận chuyển nhanh chóng
+                            </h5>
+                            <p class="mt-1 text-xs text-gray-600 lg:text-sm font-questrial">
+                                Logistics chuyên nghiệp đảm bảo giao hàng tươi ngon
+                            </p>
+                            <div class="flex items-center mt-2 text-xs text-gray-500">
+                                <i class="mr-1 fas fa-clock"></i>
+                                <span>2:15</span>
+                                <i class="ml-3 mr-1 fas fa-eye"></i>
+                                <span>9.1K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View More Videos Button -->
+                <div class="mt-6 text-center">
+                    <button class="px-8 py-3 font-semibold text-white transition-all duration-300 transform shadow-lg bg-gradient-to-r from-brand-secondary to-brand-accent hover:from-brand-primary hover:to-brand-secondary rounded-2xl hover:scale-105 hover:shadow-xl font-lexend">
+                        <i class="mr-2 fas fa-video"></i>
+                        Xem thêm video
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Floating Fruit Elements -->
+    <div class="absolute top-1/4 right-8 opacity-20 animate-bounce">
+        <div class="text-5xl transform rotate-12">🍎</div>
+    </div>
+    <div class="absolute delay-500 bottom-1/4 left-8 opacity-20 animate-bounce">
+        <div class="text-4xl transform -rotate-12">🍊</div>
+    </div>
+</section>
+<!-- Blog/News Section -->
+<section class="relative py-16 overflow-hidden bg-white lg:py-20">
+    <!-- Background Decorations -->
+    <div class="absolute inset-0 opacity-5">
+        <div class="absolute w-40 h-40 rounded-full top-20 right-10 bg-brand-primary"></div>
+        <div class="absolute w-32 h-32 rounded-full bottom-20 left-10 bg-brand-secondary"></div>
+    </div>
+
+    <div class="container relative z-10 px-4 mx-auto">
+        <!-- Section Header -->
+        <div class="mb-12 text-center lg:mb-16">
+            <h2 class="mb-4 text-3xl font-bold lg:text-5xl text-brand-darker lg:mb-6 font-cal-sans">
+                Tin Tức & <span class="text-brand-primary">Blog</span>
+            </h2>
+            <p class="max-w-3xl mx-auto text-lg leading-relaxed text-gray-600 lg:text-xl font-questrial">
+                Cập nhật những thông tin mới nhất về trái cây, dinh dưỡng và xu hướng ẩm thực healthy
+            </p>
+        </div>
+
+        <!-- Featured Article -->
+        <div class="mb-12 lg:mb-16">
+            <div class="overflow-hidden transition-all duration-500 shadow-lg bg-gradient-to-br from-brand-light to-white rounded-3xl hover:shadow-2xl">
+                <div class="grid gap-0 lg:grid-cols-2">
+                    <!-- Image -->
+                    <div class="relative overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                            alt="Lợi ích của trái cây organic" 
+                            class="object-cover w-full h-64 transition-transform duration-500 lg:h-full hover:scale-105"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-4 py-2 text-sm font-semibold text-white rounded-full bg-brand-primary">
+                                Bài viết nổi bật
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="flex flex-col justify-center p-8 lg:p-12">
+                        <div class="flex items-center mb-4 space-x-4">
+                            <span class="px-3 py-1 text-sm font-medium rounded-full text-brand-primary bg-brand-light">
+                                Sức khỏe
+                            </span>
+                            <span class="text-sm text-gray-500">15 Tháng 12, 2024</span>
+                        </div>
+                        
+                        <h3 class="mb-4 text-2xl font-bold transition-colors cursor-pointer lg:text-3xl text-brand-darker font-cal-sans hover:text-brand-primary">
+                            10 Lợi Ích Tuyệt Vời Của Trái Cây Organic Đối Với Sức Khỏe
+                        </h3>
+                        
+                        <p class="mb-6 text-lg leading-relaxed text-gray-600 font-questrial">
+                            Khám phá những lợi ích đáng kinh ngạc của trái cây organic cho sức khỏe và làm đẹp. Từ tăng cường miễn dịch đến chống lão hóa, trái cây organic là lựa chọn hoàn hảo cho lối sống healthy.
+                        </p>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                                    alt="Tác giả" 
+                                    class="object-cover w-12 h-12 rounded-full"
+                                >
+                                <div>
+                                    <p class="font-semibold text-gray-800 font-lexend">Dr. Minh Anh</p>
+                                    <p class="text-sm text-gray-500">Chuyên gia dinh dưỡng</p>
+                                </div>
+                            </div>
+                            
+                            <button class="px-6 py-3 font-semibold text-white transition-all duration-300 transform bg-brand-primary hover:bg-brand-dark rounded-2xl hover:scale-105 font-lexend">
+                                Đọc tiếp
+                                <i class="ml-2 fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Blog Post 1 -->
+            <article class="overflow-hidden transition-all duration-500 bg-white shadow-lg rounded-3xl hover:shadow-2xl group">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                        alt="Cách bảo quản trái cây" 
+                        class="object-cover w-full h-48 transition-transform duration-500 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-xs font-medium text-white bg-green-500 rounded-full">
+                            Mẹo hay
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-center mb-3 space-x-2">
+                        <span class="text-sm text-gray-500">10 Tháng 12, 2024</span>
+                        <span class="text-gray-300">•</span>
+                        <span class="text-sm text-gray-500">5 phút đọc</span>
+                    </div>
+                    
+                    <h4 class="mb-3 text-xl font-bold transition-colors cursor-pointer text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        7 Cách Bảo Quản Trái Cây Tươi Lâu Hơn
+                    </h4>
+                    
+                    <p class="mb-4 leading-relaxed text-gray-600 font-questrial">
+                        Học cách bảo quản trái cây đúng cách để giữ được độ tươi ngon và dinh dưỡng lâu nhất có thể.
+                    </p>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="text-gray-400 fas fa-eye"></i>
+                            <span class="text-sm text-gray-500">2.5K lượt xem</span>
+                        </div>
+                        <button class="font-medium transition-colors text-brand-primary hover:text-brand-dark">
+                            Đọc thêm
+                            <i class="ml-1 fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 2 -->
+            <article class="overflow-hidden transition-all duration-500 bg-white shadow-lg rounded-3xl hover:shadow-2xl group">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                        alt="Smoothie trái cây" 
+                        class="object-cover w-full h-48 transition-transform duration-500 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-xs font-medium text-white bg-orange-500 rounded-full">
+                            Công thức
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-center mb-3 space-x-2">
+                        <span class="text-sm text-gray-500">8 Tháng 12, 2024</span>
+                        <span class="text-gray-300">•</span>
+                        <span class="text-sm text-gray-500">3 phút đọc</span>
+                    </div>
+                    
+                    <h4 class="mb-3 text-xl font-bold transition-colors cursor-pointer text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        5 Công Thức Smoothie Detox Từ Trái Cây
+                    </h4>
+                    
+                    <p class="mb-4 leading-relaxed text-gray-600 font-questrial">
+                        Khám phá những công thức smoothie detox ngon miệng và bổ dưỡng từ trái cây tươi.
+                    </p>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="text-gray-400 fas fa-eye"></i>
+                            <span class="text-sm text-gray-500">4.1K lượt xem</span>
+                        </div>
+                        <button class="font-medium transition-colors text-brand-primary hover:text-brand-dark">
+                            Đọc thêm
+                            <i class="ml-1 fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 3 -->
+            <article class="overflow-hidden transition-all duration-500 bg-white shadow-lg rounded-3xl hover:shadow-2xl group">
+                <div class="relative overflow-hidden">
+                    <img 
+                        src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                        alt="Trái cây theo mùa" 
+                        class="object-cover w-full h-48 transition-transform duration-500 group-hover:scale-110"
+                    >
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 text-xs font-medium text-white bg-purple-500 rounded-full">
+                            Xu hướng
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-center mb-3 space-x-2">
+                        <span class="text-sm text-gray-500">5 Tháng 12, 2024</span>
+                        <span class="text-gray-300">•</span>
+                        <span class="text-sm text-gray-500">4 phút đọc</span>
+                    </div>
+                    
+                    <h4 class="mb-3 text-xl font-bold transition-colors cursor-pointer text-brand-darker font-league-spartan group-hover:text-brand-primary">
+                        Trái Cây Theo Mùa: Lựa Chọn Thông Minh
+                    </h4>
+                    
+                    <p class="mb-4 leading-relaxed text-gray-600 font-questrial">
+                        Tìm hiểu cách chọn trái cây theo mùa để có được chất lượng tốt nhất với giá cả hợp lý.
+                    </p>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i class="text-gray-400 fas fa-eye"></i>
+                            <span class="text-sm text-gray-500">3.8K lượt xem</span>
+                        </div>
+                        <button class="font-medium transition-colors text-brand-primary hover:text-brand-dark">
+                            Đọc thêm
+                            <i class="ml-1 fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- View All Blog Button -->
+        <div class="mt-12 text-center lg:mt-16">
+            <button class="px-8 py-4 text-lg font-semibold text-white transition-all duration-300 transform shadow-lg bg-gradient-to-r from-brand-primary to-brand-secondary hover:from-brand-dark hover:to-brand-primary rounded-2xl hover:scale-105 hover:shadow-xl font-lexend">
+                <i class="mr-2 fas fa-newspaper"></i>
+                Xem tất cả bài viết
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="relative overflow-hidden text-white bg-gradient-to-br from-brand-darker to-brand-dark">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute w-32 h-32 rounded-full top-10 left-10 bg-brand-primary"></div>
+        <div class="absolute w-24 h-24 rounded-full bottom-20 right-20 bg-brand-secondary"></div>
+        <div class="absolute w-16 h-16 rounded-full top-1/2 left-1/3 bg-brand-accent"></div>
+    </div>
+
+    <div class="container relative z-10 px-4 mx-auto">
+        <!-- Main Footer Content -->
+        <div class="py-16 lg:py-20">
+            <div class="grid gap-8 lg:grid-cols-4 lg:gap-12">
+                
+                <!-- Company Info -->
+                <div class="lg:col-span-1">
+                    <!-- Logo -->
+                    <div class="flex items-center mb-6 space-x-3">
+                        <div class="flex items-center justify-center w-12 h-12 shadow-lg bg-gradient-to-br from-brand-primary to-brand-secondary rounded-2xl">
+                            <i class="text-xl text-white fas fa-apple-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold font-cal-sans">Pricot</h3>
+                            <p class="text-sm text-brand-light font-questrial">Trái cây tươi ngon</p>
+                        </div>
+                    </div>
+                    
+                    <p class="mb-6 leading-relaxed text-gray-300 font-questrial">
+                        Chuyên cung cấp trái cây tươi ngon, chất lượng cao từ những vườn cây uy tín. Cam kết mang đến sản phẩm an toàn và dinh dưỡng cho gia đình Việt.
+                    </p>
+                    
+                    <!-- Social Media -->
+                    <div class="flex space-x-4">
+                        <a href="#" class="flex items-center justify-center w-10 h-10 transition-all duration-300 transform bg-brand-primary hover:bg-brand-secondary rounded-xl hover:scale-110">
+                            <i class="text-white fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="flex items-center justify-center w-10 h-10 transition-all duration-300 transform bg-brand-primary hover:bg-brand-secondary rounded-xl hover:scale-110">
+                            <i class="text-white fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="flex items-center justify-center w-10 h-10 transition-all duration-300 transform bg-brand-primary hover:bg-brand-secondary rounded-xl hover:scale-110">
+                            <i class="text-white fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="flex items-center justify-center w-10 h-10 transition-all duration-300 transform bg-brand-primary hover:bg-brand-secondary rounded-xl hover:scale-110">
+                            <i class="text-white fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="mb-6 text-xl font-bold font-league-spartan">Liên Kết Nhanh</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 text-xs fas fa-chevron-right text-brand-primary"></i>
+                                Về chúng tôi
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 text-xs fas fa-chevron-right text-brand-primary"></i>
+                                Sản phẩm
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 text-xs fas fa-chevron-right text-brand-primary"></i>
+                                Tin tức
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 text-xs fas fa-chevron-right text-brand-primary"></i>
+                                Liên hệ
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 text-xs fas fa-chevron-right text-brand-primary"></i>
+                                Hỗ trợ khách hàng
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Policies -->
+                <div>
+                    <h4 class="mb-6 text-xl font-bold font-league-spartan">Chính Sách</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 fas fa-shield-alt text-brand-primary"></i>
+                                Chính sách bảo mật
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 fas fa-truck text-brand-primary"></i>
+                                Chính sách giao hàng
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 fas fa-undo text-brand-primary"></i>
+                                Chính sách đổi trả
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 fas fa-credit-card text-brand-primary"></i>
+                                Phương thức thanh toán
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                                <i class="mr-2 fas fa-file-contract text-brand-primary"></i>
+                                Điều khoản sử dụng
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="mb-6 text-xl font-bold font-league-spartan">Thông Tin Liên Hệ</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 bg-brand-primary rounded-xl">
+                                <i class="text-white fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-white font-lexend">Địa chỉ</p>
+                                <p class="text-sm text-gray-300 font-questrial">123 Đường Trái Cây, Quận 1, TP.HCM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 bg-brand-primary rounded-xl">
+                                <i class="text-white fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-white font-lexend">Hotline</p>
+                                <p class="text-sm text-gray-300 font-questrial">1900 1234 (24/7)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 bg-brand-primary rounded-xl">
+                                <i class="text-white fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-white font-lexend">Email</p>
+                                <p class="text-sm text-gray-300 font-questrial">info@freshfruit.vn</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="flex items-center justify-center flex-shrink-0 w-10 h-10 bg-brand-primary rounded-xl">
+                                <i class="text-white fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium text-white font-lexend">Giờ làm việc</p>
+                                <p class="text-sm text-gray-300 font-questrial">8:00 - 22:00 (Thứ 2 - CN)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="py-8 border-t border-brand-primary/20">
+            <div class="grid items-center gap-8 lg:grid-cols-2">
+                <div>
+                    <h4 class="mb-2 text-2xl font-bold font-cal-sans">Đăng Ký Nhận Tin</h4>
+                    <p class="text-gray-300 font-questrial">Nhận thông tin khuyến mãi và tin tức mới nhất từ Pricot</p>
+                </div>
+                <div class="flex space-x-4">
+                    <input 
+                        type="email" 
+                        placeholder="Nhập email của bạn..." 
+                        class="flex-1 px-6 py-3 text-white placeholder-gray-300 border rounded-full bg-white/10 backdrop-blur-sm border-white/20 focus:outline-none focus:ring-2 focus:ring-brand-primary font-questrial"
+                    >
+                    <button class="px-8 py-3 font-semibold transition-all duration-300 transform rounded-full bg-gradient-to-r from-brand-primary to-brand-secondary hover:from-brand-secondary hover:to-brand-primary rounded-2xl hover:scale-105 font-lexend">
+                        Đăng ký
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright & Login -->
+        <div class="py-6 border-t border-brand-primary/20">
+            <div class="flex flex-col items-center justify-between space-y-4 lg:flex-row lg:space-y-0">
+                <div class="text-center lg:text-left">
+                    <p class="text-sm text-gray-300 font-questrial">
+                        © 2024 Pricot. Tất cả quyền được bảo lưu.
+                    </p>
+                </div>
+                
+                <div class="flex items-center space-x-6">
+                    <a href="" class="text-sm text-gray-300 transition-colors duration-300 hover:text-brand-accent font-questrial">
+                        <i class="mr-2 fas fa-user-cog"></i>
+                        WPTheme.store
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="absolute top-1/4 right-8 opacity-10 animate-bounce">
+        <div class="text-6xl">🍎</div>
+    </div>
+    <div class="absolute delay-500 bottom-1/4 left-8 opacity-10 animate-bounce">
+        <div class="text-5xl">🍊</div>
+    </div>
+</footer>
+
+<script>
+/**
+ * Newsletter subscription
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    const newsletterForm = document.querySelector('input[type="email"]').parentElement;
+    const emailInput = document.querySelector('input[type="email"]');
+    const subscribeButton = newsletterForm.querySelector('button');
+
+    subscribeButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const email = emailInput.value.trim();
+        
+        if (!email) {
+            alert('Vui lòng nhập email của bạn');
+            return;
+        }
+        
+        if (!isValidEmail(email)) {
+            alert('Vui lòng nhập email hợp lệ');
+            return;
+        }
+        
+        /* Loading state */
+        const originalText = this.innerHTML;
+        this.innerHTML = '<i class="mr-2 fas fa-spinner fa-spin"></i>Đang xử lý...';
+        this.disabled = true;
+        
+        /* Simulate API call */
+        setTimeout(() => {
+            this.innerHTML = '<i class="mr-2 fas fa-check"></i>Đã đăng ký!';
+            this.classList.remove('from-brand-primary', 'to-brand-secondary');
+            this.classList.add('from-green-500', 'to-green-600');
+            
+            emailInput.value = '';
+            
+            /* Reset after 3 seconds */
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.disabled = false;
+                this.classList.remove('from-green-500', 'to-green-600');
+                this.classList.add('from-brand-primary', 'to-brand-secondary');
+            }, 3000);
+        }, 1500);
+    });
+
+    /**
+     * Email validation
+     */
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    /**
+     * Smooth scroll to top
+     */
+    const scrollToTopButton = document.createElement('button');
+    scrollToTopButton.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    scrollToTopButton.className = 'fixed bottom-8 right-8 w-12 h-12 bg-brand-primary hover:bg-brand-dark text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 opacity-0 invisible z-50';
+    scrollToTopButton.id = 'scrollToTop';
+    document.body.appendChild(scrollToTopButton);
+
+    /* Show/hide scroll to top button */
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            scrollToTopButton.classList.remove('opacity-0', 'invisible');
+            scrollToTopButton.classList.add('opacity-100', 'visible');
+        } else {
+            scrollToTopButton.classList.add('opacity-0', 'invisible');
+            scrollToTopButton.classList.remove('opacity-100', 'visible');
+        }
+    });
+
+    /* Scroll to top functionality */
+    scrollToTopButton.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+<script>
+/**
+ * Gallery functionality
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    /**
+     * Image gallery interactions
+     */
+    const imageItems = document.querySelectorAll('[src*="images.unsplash.com"]');
+    
+    imageItems.forEach(item => {
+        item.addEventListener('click', function() {
+            /* Implement lightbox or modal functionality here */
+            console.log('Image clicked:', this.alt);
+        });
+    });
+
+    /**
+     * Video play functionality
+     */
+    const videoItems = document.querySelectorAll('.cursor-pointer');
+    
+    videoItems.forEach(item => {
+        if (item.querySelector('.fa-play')) {
+            item.addEventListener('click', function() {
+                /* Implement video modal or redirect functionality here */
+                console.log('Video clicked');
+            });
+        }
+    });
+});
+</script>
+<script>
+/**
+ * Product filtering functionality
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('.category-filter');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const category = this.getAttribute('data-category');
+            
+            /* Update active button */
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active', 'bg-brand-primary', 'text-white');
+                btn.classList.add('bg-brand-light', 'text-brand-primary');
+            });
+            
+            this.classList.add('active', 'bg-brand-primary', 'text-white');
+            this.classList.remove('bg-brand-light', 'text-brand-primary');
+            
+            /* Filter products */
+            productCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                    /* Add fade in animation */
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    /**
+     * Add to cart functionality
+     */
+    const addToCartButtons = document.querySelectorAll('.product-card button:last-child');
+    
+    addToCartButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            /* Add loading state */
+            const originalText = this.innerHTML;
+            this.innerHTML = '<i class="mr-1 fas fa-spinner fa-spin"></i>Đang thêm...';
+            this.disabled = true;
+            
+            /* Simulate API call */
+            setTimeout(() => {
+                this.innerHTML = '<i class="mr-1 fas fa-check"></i>Đã thêm';
+                this.classList.remove('from-brand-primary', 'to-brand-secondary');
+                this.classList.add('from-green-500', 'to-green-600');
+                
+                /* Reset after 2 seconds */
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                    this.classList.remove('from-green-500', 'to-green-600');
+                    this.classList.add('from-brand-primary', 'to-brand-secondary');
+                }, 2000);
+            }, 1000);
+        });
+    });
+
+    /**
+     * Wishlist functionality
+     */
+    const wishlistButtons = document.querySelectorAll('.product-card .fa-heart');
+    
+    wishlistButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            this.classList.toggle('fas');
+            this.classList.toggle('far');
+            
+            if (this.classList.contains('fas')) {
+                this.style.color = '#ef4444';
+                this.parentElement.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    this.parentElement.style.transform = 'scale(1)';
+                }, 200);
+            } else {
+                this.style.color = '';
+            }
+        });
+    });
+});
+</script>
+    <script>
+        /**
+         * Mobile menu toggle functionality
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-btn');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+            /* Open mobile menu */
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenuOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.remove('translate-x-full');
+                }, 10);
+            });
+
+            /* Close mobile menu */
+            function closeMenu() {
+                mobileMenu.classList.add('translate-x-full');
+                setTimeout(() => {
+                    mobileMenuOverlay.classList.add('hidden');
+                }, 300);
+            }
+
+            closeMobileMenu.addEventListener('click', closeMenu);
+            mobileMenuOverlay.addEventListener('click', function(e) {
+                if (e.target === mobileMenuOverlay) {
+                    closeMenu();
+                }
+            });
+
+            /* Mobile products submenu toggle */
+            const productsToggle = document.getElementById('mobile-products-toggle');
+            const productsSubmenu = document.getElementById('mobile-products-submenu');
+            const productsArrow = document.getElementById('mobile-products-arrow');
+
+            productsToggle.addEventListener('click', function() {
+                productsSubmenu.classList.toggle('hidden');
+                productsArrow.classList.toggle('rotate-180');
+            });
+        });
+
+        /**
+         * Smooth scroll behavior for scroll indicator
+         */
+        document.getElementById('scroll-indicator').addEventListener('click', function() {
+            window.scrollTo({
+                top: window.innerHeight,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
